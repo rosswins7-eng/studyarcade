@@ -563,5 +563,33 @@
   "Weather, Climate & Review - Quest 2",
   "Weather, Climate & Review - Quest 3",
   "Weather, Climate & Review - Quest 4"
+ ],
+ "SAT Prep": [
+  "Heart of Algebra: Linear Equations",
+  "Systems & Inequalities",
+  "Problem Solving & Data Analysis",
+  "Advanced Math: Quadratics & Functions",
+  "Geometry & Trigonometry",
+  "Math Word Problems & Rates",
+  "Vocabulary in Context",
+  "Grammar: Punctuation & Sentence Boundaries",
+  "Grammar: Agreement, Verbs & Modifiers",
+  "Reading: Main Idea & Evidence",
+  "Reading: Inference & Author's Purpose",
+  "Expression of Ideas: Transitions & Organization"
+ ],
+ "DAT Prep": [
+  "Biology: Cells & Molecular Biology",
+  "Biology: Genetics, Evolution & Ecology",
+  "Biology: Body Systems & Physiology",
+  "General Chemistry: Atoms, Bonding & the Periodic Table",
+  "General Chemistry: Stoichiometry, Solutions & Acids",
+  "Organic Chemistry: Structure & Nomenclature",
+  "Organic Chemistry: Reactions & Mechanisms",
+  "Perceptual Ability: Keyholes & Views",
+  "Perceptual Ability: Angles, Cubes & Paper Folding",
+  "Reading Comprehension: Science Passages I",
+  "Reading Comprehension: Science Passages II",
+  "Quantitative Reasoning: Algebra, Trig & Probability"
  ]
 }

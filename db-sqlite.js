@@ -96,7 +96,7 @@ async function seed() {
   }
   db.prepare("UPDATE users SET name = 'StudyClash' WHERE email = 'system@studyarcade'").run();
   // Retire legacy seed subjects superseded by the library (system-created only).
-  db.prepare(`DELETE FROM sets WHERE creator_id = ? AND subject IN ('SAT Prep', 'Spanish 101')`).run(sys.id);
+  db.prepare(`DELETE FROM sets WHERE creator_id = ? AND subject IN ('Spanish 101')`).run(sys.id);
   const have = new Set(db.prepare('SELECT subject, module FROM sets').all()
     .map((r) => r.subject + '||' + r.module));
   const orderBySubject = {};
