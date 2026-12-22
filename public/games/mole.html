@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mole Mash — StudyClash</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { overscroll-behavior: none; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0b0e22; color: #eef1ff; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 14px; user-select: none; -webkit-user-select: none; }
+  #app { width: 100%; max-width: 640px; }
+  .card { background: #161b3a; border: 1px solid #2c3468; border-radius: 20px; padding: 26px 22px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  h1 { font-size: 1.65rem; margin-bottom: 8px; }
+  h1 .accent { color: #8b7bff; }
+  .sub { color: #a7b0d8; font-size: .95rem; line-height: 1.55; margin-bottom: 16px; }
+  .btn { display: block; width: 100%; padding: 15px; margin: 8px 0; font-size: 1.05rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, #7c5cff, #00d4ff); border: none; border-radius: 14px; cursor: pointer; text-align: center; }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.small { width: auto; display: inline-block; padding: 9px 16px; font-size: .9rem; margin: 0; background: #232a55; border: 1px solid #3a4488; }
+  .hidden { display: none !important; }
+  .howto { background: #1d2347; border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; font-size: .9rem; line-height: 1.65; color: #c6cdf2; }
+  .howto b { color: #fff; }
+  .hud { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: .9rem; color: #a7b0d8; }
+  .hud b { color: #fff; font-size: 1.05rem; }
+  #streak { color: #ffb020; font-weight: 700; }
+  #lives { font-size: 1rem; letter-spacing: 2px; }
+  /* ---- question banner + timer ---- */
+  #qbanner { background: #eef1ff; color: #141838; border-radius: 12px; padding: 11px 14px; font-size: .98rem; font-weight: 700; text-align: center; line-height: 1.4; min-height: 44px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,.35); margin-bottom: 8px; }
+  #timebar { height: 8px; background: #232a55; border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+  #timefill { height: 100%; width: 100%; background: linear-gradient(90deg, #22c55e, #ffd166, #ff5c5c); border-radius: 99px; }
+  /* ---- the burrow field ---- */
+  #field { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 10px; padding: 16px 12px 10px; border-radius: 16px; background: linear-gradient(180deg, #2e5d33 0%, #26512c 55%, #1d4023 100%); border: 1px solid #2c3468; overflow: hidden; }
+  .hole { position: relative; height: 128px; }
+  .pit { position: absolute; left: 4%; right: 4%; top: 0; bottom: 18px; overflow: hidden; }
+  .mole { position: absolute; left: 50%; bottom: 0; width: 92%; transform: translate(-50%, 104%); transition: transform .16s cubic-bezier(.2,.9,.3,1.3); text-align: center; cursor: pointer; }
+  .mole.up { transform: translate(-50%, 0); }
+  .mole .face { width: 58px; height: 52px; margin: 0 auto; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+  .mole .plate { margin: 3px auto 0; max-width: 100%; background: #fdf6e3; border: 2px solid #b08968; border-radius: 9px; padding: 5px 6px; font-size: .74rem; font-weight: 700; line-height: 1.3; color: #33241a; overflow-wrap: break-word; box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+  .mole .plate.long { font-size: .63rem; }
+  .mole .plate.xlong { font-size: .55rem; }
+  .mole.bonked { animation: bonk .32s ease forwards; }
+  @keyframes bonk { 0% { transform: translate(-50%,0) scale(1,1); } 35% { transform: translate(-50%,6%) scale(1.15,.72); } 100% { transform: translate(-50%,104%) scale(1,1); } }
+  .mole.laugh { animation: laugh .4s ease; }
+  @keyframes laugh { 0%,100% { transform: translate(-50%,0) rotate(0); } 25% { transform: translate(-50%,0) rotate(-5deg); } 75% { transform: translate(-50%,0) rotate(5deg); } }
+  .mole.correctflash .plate { border-color: #22c55e !important; background: #dcfce7 !important; box-shadow: 0 0 18px #22c55e99; }
+  .mole.gold .plate { background: #fef08a; border-color: #eab308; color: #713f12; }
+  .mound { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: radial-gradient(ellipse at 50% 0%, #7a5230 0%, #5b3a1e 55%, #422a14 100%); border-radius: 50%; z-index: 5; box-shadow: inset 0 -4px 6px rgba(0,0,0,.35); }
+  .stars { position: absolute; font-size: 1.5rem; z-index: 30; pointer-events: none; animation: starfx .5s ease-out forwards; }
+  @keyframes starfx { 0% { transform: translate(-50%,-50%) scale(.5) rotate(0); opacity: 1; } 100% { transform: translate(-50%,-90%) scale(1.3) rotate(40deg); opacity: 0; } }
+  #phasebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; margin-top: 12px; }
+  #phasemsg { color: #a7b0d8; font-size: .9rem; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; margin: 18px 0; }
+  .stat { background: #232a55; border-radius: 14px; padding: 14px 8px; text-align: center; }
+  .stat .v { font-size: 1.5rem; font-weight: 800; }
+  .stat .l { font-size: .75rem; color: #a7b0d8; margin-top: 4px; }
+  #rank { font-size: 3.2rem; font-weight: 900; text-align: center; margin: 6px 0; background: linear-gradient(135deg, #ffd166, #ff5c5c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .missed-item { background: #232a55; border-radius: 12px; padding: 12px 14px; margin: 8px 0; font-size: .88rem; line-height: 1.5; }
+  .missed-item b { color: #8b7bff; }
+  .missed-item .ans { color: #4ade80; font-weight: 600; }
+  #float { position: fixed; font-weight: 800; font-size: 1.3rem; color: #4ade80; pointer-events: none; opacity: 0; z-index: 50; }
+  @keyframes floatup { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-46px); } }
+  #levelup-overlay { position: fixed; inset: 0; background: rgba(5,7,18,.93); z-index: 100; display: flex; align-items: center; justify-content: center; animation: fadein .25s ease; padding: 16px; }
+  #levelup-overlay .inner { text-align: center; animation: popin .45s cubic-bezier(.2,.7,.3,1.3); max-width: 420px; width: 100%; }
+  #levelup-overlay .big { font-size: 4.2rem; }
+  #levelup-overlay h1 { font-size: 2.3rem; margin: 8px 0; background: linear-gradient(135deg, #ffd166, #ff5c5c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #levelup-overlay p { color: #eef1ff; font-size: 1.1rem; margin-bottom: 20px; }
+  @keyframes fadein { from { opacity: 0; } }
+  @keyframes popin { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @media (max-width: 480px) {
+    .hole { height: 118px; }
+    .mole .face { width: 50px; height: 45px; }
+    .mole .plate { font-size: .68rem; padding: 4px 4px; }
+    .mole .plate.long { font-size: .58rem; }
+    .mole .plate.xlong { font-size: .5rem; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="float">+0</div>
+<div id="app">
+  <div class="card" id="screen-start">
+    <h1>🔨 Mole <span class="accent">Mash</span></h1>
+    <div class="howto">📖 Each <b>question</b> sends up <b>moles holding answer signs</b> — one mole per answer, popping out of random holes.<br>
+    🎯 <b>Tap the mole holding the correct answer</b> before they all duck back down! Correct bonk = <b>+100</b> plus a streak bonus.<br>
+    😜 Bonk the <b>wrong</b> mole and it laughs at you — and costs a ❤️ <b>life</b> (you have <b>3</b>). Too slow and they all duck: that's a miss too.<br>
+    ⭐ A <b>golden mole</b> sometimes pops up for a split second — bonk it for a <b>+50 bonus</b>.<br>
+    ⏱️ <b>10 questions</b>, and the moles get faster every round. Desktop: keys <b>1–9</b> bonk the holes.</div>
+    <p class="sub" id="setinfo">Loading question set…</p>
+    <button class="btn" id="playbtn" onclick="startGame()" disabled>Loading…</button>
+    <p class="sub" id="signin-note" style="display:none">👤 <a href="/#account" onclick="event.preventDefault(); location.href='/#account';" style="color:#8b7bff">Sign in</a> to save your scores to the leaderboard.</p>
+  </div>
+
+  <div class="card hidden" id="screen-game">
+    <div class="hud">
+      <div>Score <b id="score">0</b></div>
+      <div id="streak"></div>
+      <div>Question <b id="qnum">1</b>/<span id="qtotal">10</span></div>
+      <div id="lives">❤️❤️❤️</div>
+    </div>
+    <div id="qbanner">…</div>
+    <div id="timebar"><div id="timefill"></div></div>
+    <div id="field"></div>
+    <div id="phasebar">
+      <span id="phasemsg">Bonk the mole with the right answer!</span>
+      <button class="btn small" id="pausebtn" onclick="togglePause()">⏸ Pause</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="screen-end">
+    <h1>Mole Mash <span class="accent">Done</span></h1>
+    <div id="rank">S</div>
+    <div class="stat-grid">
+      <div class="stat"><div class="v" id="finalscore">0</div><div class="l">SCORE</div></div>
+      <div class="stat"><div class="v" id="finalcorrect">0</div><div class="l">CORRECT</div></div>
+      <div class="stat"><div class="v" id="finalacc">0%</div><div class="l">ACCURACY</div></div>
+      <div class="stat"><div class="v" id="finalstreak">0</div><div class="l">BEST STREAK</div></div>
+    </div>
+    <p class="sub" style="text-align:center">XP earned: <span id="finalxp">…</span></p>
+    <p class="sub" id="end-signin-note" style="display:none;text-align:center">👤 <a href="/#account" onclick="event.preventDefault(); location.href='/#account';" style="color:#8b7bff">Sign in</a> to save your scores to the leaderboard.</p>
+    <div id="review"></div>
+    <button class="btn" onclick="location.reload()">↻ Play Again</button>
+    <button class="btn" onclick="location.href='/#module/'+COMBINED_IDS[0]+'?game=mole'">🏆 Scoreboard</button>
+    <button class="btn" onclick="location.href='/#module/'+COMBINED_IDS[0]">← Back</button>
+  </div>
+</div>
+<script src="sfx.js"></script>
+<script>
+const GAME_ID = 'mole';
+const MAX_QUESTIONS = 10;
+const MAX_LIVES = 3;
+const HOLES = 9;
+
+let QUESTIONS = [], SET_META = null, COMBINED_IDS = [];
+let queue = [], currentQ = null;
+let score = 0, streak = 0, bestStreak = 0, correctCount = 0, resolved = 0;
+let lives = MAX_LIVES, totalQ = 0, ended = false;
+let missed = [];
+let timers = [];
+
+// ---- round state ----
+let phase = 'idle'; // idle | show | resolve | ended
+let paused = false;
+let moles = [];     // {el, hole, correct, text, up}
+let goldMole = null; // {el, hole, until}
+let deadline = 0, roundMs = 0;
+let pauseStarted = 0;
+let rafId = 0, lastT = 0;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function $(id){ return document.getElementById(id); }
+function later(fn, ms){ const t = setTimeout(() => { timers = timers.filter(x => x !== t); fn(); }, ms); timers.push(t); return t; }
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+async function loadSet(){
+  const params = new URLSearchParams(location.search);
+  let url = null;
+  if (params.get('sets')) url = '/api/sets/combined?ids=' + encodeURIComponent(params.get('sets'));
+  else if (params.get('set')) url = '/api/sets/' + encodeURIComponent(params.get('set'));
+  if (!url) throw new Error('missing set');
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('not found');
+  const set = await r.json();
+  SET_META = set;
+  COMBINED_IDS = set.combinedIds || [set.id];
+  QUESTIONS = set.questions.map(q => ({q: q.q, o: q.options, a: q.answer, why: q.explain}));
+  document.title = set.title + ' — Mole Mash';
+  return set;
+}
+
+const MOLE_SVG = '<svg viewBox="0 0 58 52" width="100%" height="100%" aria-hidden="true">'
+  + '<ellipse cx="29" cy="30" rx="24" ry="20" fill="#8a5a33"/>'
+  + '<rect x="14" y="2" width="30" height="9" rx="4" fill="#ffd166" stroke="#d9a404" stroke-width="1.4"/>'
+  + '<rect x="26" y="9" width="6" height="5" fill="#d9a404"/>'
+  + '<circle cx="20" cy="26" r="3.2" fill="#1c1410"/><circle cx="38" cy="26" r="3.2" fill="#1c1410"/>'
+  + '<circle cx="21.2" cy="24.8" r="1.1" fill="#fff"/><circle cx="39.2" cy="24.8" r="1.1" fill="#fff"/>'
+  + '<ellipse cx="29" cy="36" rx="10.5" ry="7.5" fill="#d9a066"/>'
+  + '<ellipse cx="29" cy="33" rx="4.6" ry="3.2" fill="#ff8fa3"/>'
+  + '<rect x="25.4" y="39" width="3.4" height="5" rx="1" fill="#fff" stroke="#c9b8a3" stroke-width=".6"/>'
+  + '<rect x="29.2" y="39" width="3.4" height="5" rx="1" fill="#fff" stroke="#c9b8a3" stroke-width=".6"/></svg>';
+const GOLD_SVG = MOLE_SVG.replace(/#8a5a33/g, '#eab308').replace(/#d9a066/g, '#fde68a');
+
+function buildField(){
+  const f = $('field');
+  f.innerHTML = '';
+  for (let i = 0; i < HOLES; i++) {
+    const h = document.createElement('div');
+    h.className = 'hole';
+    h.innerHTML = '<div class="pit"></div><div class="mound"></div>';
+    f.appendChild(h);
+  }
+}
+
+function startGame(){
+  clearTimers();
+  $('screen-start').classList.add('hidden');
+  $('screen-end').classList.add('hidden');
+  $('screen-game').classList.remove('hidden');
+  queue = shuffle(QUESTIONS.slice()).slice(0, MAX_QUESTIONS);
+  totalQ = queue.length;
+  score = 0; streak = 0; bestStreak = 0; correctCount = 0; resolved = 0;
+  lives = MAX_LIVES; missed = []; ended = false; paused = false;
+  $('qtotal').textContent = totalQ;
+  buildField();
+  updateHud();
+  nextQuestion();
+  lastT = performance.now();
+  cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(loop);
+}
+
+function upTimeFor(qIndex){ return Math.max(2100, 4500 - qIndex * 260); }
+
+function nextQuestion(){
+  if (ended) return;
+  if (!queue.length || lives <= 0) { endGame(lives <= 0); return; }
+  clearMoles();
+  const raw = queue.shift();
+  const opts = shuffle(raw.o.map((text, i) => ({ text: text, correct: i === raw.a })));
+  currentQ = { q: raw.q, why: raw.why, ans: raw.o[raw.a], options: opts };
+  $('qbanner').textContent = raw.q;
+  const holes = shuffle([0,1,2,3,4,5,6,7,8]);
+  const pits = $('field').querySelectorAll('.pit');
+  opts.forEach((o, i) => {
+    const hole = holes[i];
+    const el = document.createElement('div');
+    el.className = 'mole';
+    const plateCls = o.text.length > 48 ? 'plate xlong' : o.text.length > 26 ? 'plate long' : 'plate';
+    el.innerHTML = '<div class="face">' + MOLE_SVG + '</div><div class="' + plateCls + '"></div>';
+    el.querySelector('.plate').textContent = o.text;
+    pits[hole].appendChild(el);
+    const m = { el: el, hole: hole, correct: o.correct, text: o.text, up: false };
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); tapMole(m); });
+    moles.push(m);
+    later(() => { if (phase === 'show' && !m.done) { m.up = true; el.classList.add('up'); } }, 130 * i);
+  });
+  phase = 'show';
+  roundMs = upTimeFor(resolved);
+  deadline = performance.now() + roundMs;
+  $('timefill').style.width = '100%';
+  $('phasemsg').textContent = 'Bonk the mole with the right answer!';
+  // Golden mole: ~1 in 5 rounds, brief cameo in a spare hole.
+  goldMole = null;
+  if (Math.random() < 0.22 && opts.length < HOLES) {
+    const freeHole = holes[opts.length];
+    later(() => {
+      if (phase !== 'show' || paused) return;
+      const el = document.createElement('div');
+      el.className = 'mole gold';
+      el.innerHTML = '<div class="face">' + GOLD_SVG + '</div><div class="plate">⭐ +50</div>';
+      $('field').querySelectorAll('.pit')[freeHole].appendChild(el);
+      goldMole = { el: el, hole: freeHole, until: performance.now() + 950 };
+      requestAnimationFrame(() => el.classList.add('up'));
+      el.addEventListener('pointerdown', (e) => { e.preventDefault(); tapGold(); });
+    }, 650);
+  }
+  updateHud();
+}
+
+function clearMoles(){
+  moles.forEach(m => { try { m.el.remove(); } catch(_){} });
+  moles = [];
+  if (goldMole) { try { goldMole.el.remove(); } catch(_){} goldMole = null; }
+}
+
+function duckAll(){
+  moles.forEach(m => { m.up = false; m.el.classList.remove('up'); });
+  if (goldMole) { goldMole.el.classList.remove('up'); }
+}
+
+function starsAt(el){
+  const f = $('field');
+  const fr = f.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const s = document.createElement('div');
+  s.className = 'stars';
+  s.textContent = '💫';
+  s.style.left = (r.left - fr.left + r.width / 2) + 'px';
+  s.style.top = (r.top - fr.top + 16) + 'px';
+  f.appendChild(s);
+  setTimeout(() => s.remove(), 550);
+}
+
+function tapMole(m){
+  if (phase !== 'show' || paused || m.done) return;
+  m.done = true;
+  resolved++;
+  if (m.correct) {
+    streak++; bestStreak = Math.max(bestStreak, streak); correctCount++;
+    const pts = 100 + Math.min(streak * 10, 50);
+    score += pts;
+    m.el.classList.add('bonked');
+    starsAt(m.el);
+    floatPts('+' + pts);
+    SFX.play('pop'); SFX.play('correct');
+    $('phasemsg').textContent = '💥 Bonked! That was the right mole.';
+    phase = 'resolve';
+    duckAll();
+    updateHud();
+    later(nextQuestion, 700);
+  } else {
+    streak = 0;
+    lives--;
+    missed.push({ q: currentQ.q, ans: currentQ.ans, why: currentQ.why });
+    m.el.classList.add('laugh');
+    const right = moles.find(o => o.correct);
+    if (right) right.el.classList.add('correctflash');
+    floatPts('WRONG MOLE! -1 ❤️', '#ef4444');
+    SFX.play('wrong');
+    $('phasemsg').textContent = '😜 That mole was bluffing! The green sign was correct. ' + Math.max(0, lives) + (lives === 1 ? ' life' : ' lives') + ' left.';
+    phase = 'resolve';
+    updateHud();
+    later(() => { duckAll(); }, 500);
+    later(() => { if (lives <= 0) endGame(true); else nextQuestion(); }, 1000);
+  }
+}
+
+function tapGold(){
+  if (phase !== 'show' || paused || !goldMole) return;
+  score += 50;
+  floatPts('+50 ⭐');
+  SFX.play('levelup');
+  starsAt(goldMole.el);
+  goldMole.el.remove();
+  goldMole = null;
+  updateHud();
+}
+
+function onTimeout(){
+  if (phase !== 'show') return;
+  resolved++;
+  streak = 0;
+  missed.push({ q: currentQ.q, ans: currentQ.ans, why: currentQ.why });
+  const right = moles.find(o => o.correct);
+  if (right) right.el.classList.add('correctflash');
+  floatPts('TOO SLOW! ⏰', '#ffd166');
+  SFX.play('tick'); SFX.play('wrong');
+  $('phasemsg').textContent = '⏰ Too slow — they ducked! The green sign was correct.';
+  phase = 'resolve';
+  updateHud();
+  later(() => { duckAll(); }, 500);
+  later(nextQuestion, 1000);
+}
+
+// ---- keyboard: 1–9 bonks the matching hole ----
+window.addEventListener('keydown', (e) => {
+  if ($('screen-game').classList.contains('hidden')) return;
+  if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { togglePause(); e.preventDefault(); return; }
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= HOLES && phase === 'show' && !paused) {
+    const hole = n - 1;
+    if (goldMole && goldMole.hole === hole) { tapGold(); return; }
+    const m = moles.find(m => m.hole === hole && !m.done);
+    if (m) tapMole(m);
+  }
+});
+
+function togglePause(force){
+  if (ended || phase === 'idle') return;
+  const want = typeof force === 'boolean' ? force : !paused;
+  if (want === paused) return;
+  paused = want;
+  if (paused) { pauseStarted = performance.now(); $('pausebtn').textContent = '▶ Resume'; }
+  else { deadline += performance.now() - pauseStarted; if (goldMole) goldMole.until += performance.now() - pauseStarted; $('pausebtn').textContent = '⏸ Pause'; }
+  lastT = performance.now();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !ended && phase !== 'idle' && !$('screen-game').classList.contains('hidden')) togglePause(true);
+});
+window.addEventListener('blur', () => {
+  if (!ended && phase !== 'idle' && !$('screen-game').classList.contains('hidden')) togglePause(true);
+});
+
+// ---- main loop: timer bar + deadlines ----
+function loop(now){
+  if (ended) return;
+  lastT = now;
+  if (!paused && phase === 'show') {
+    const left = Math.max(0, deadline - now);
+    $('timefill').style.width = (left / roundMs * 100) + '%';
+    if (goldMole && now > goldMole.until) { goldMole.el.remove(); goldMole = null; }
+    if (left <= 0) onTimeout();
+  }
+  rafId = requestAnimationFrame(loop);
+}
+
+function updateHud(){
+  $('score').textContent = score;
+  $('streak').textContent = streak >= 2 ? '🔥 x' + streak : '';
+  $('qnum').textContent = Math.min(resolved + 1, totalQ || 1);
+  $('lives').textContent = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, MAX_LIVES - lives));
+}
+
+function floatPts(txt, color){
+  const f = $('float');
+  const s = $('score').getBoundingClientRect();
+  f.style.left = (s.left + s.width / 2 - 20) + 'px';
+  f.style.top = (s.top - 10) + 'px';
+  f.style.color = color || '#4ade80';
+  f.textContent = txt;
+  f.style.animation = 'none'; void f.offsetWidth;
+  f.style.animation = 'floatup .8s ease forwards';
+}
+
+function setXp(t){ const el = $('finalxp'); if (el) el.textContent = t; }
+
+function showLevelUp(level){
+  SFX.play('levelup');
+  const ov = document.createElement('div');
+  ov.id = 'levelup-overlay';
+  ov.innerHTML = '<div class="inner"><div class="big">🎉</div><h1>LEVEL UP!</h1><p>You reached <b>level ' + level + '</b></p><button class="btn">Keep going</button></div>';
+  ov.querySelector('button').onclick = () => ov.remove();
+  document.body.appendChild(ov);
+}
+
+async function submitScore(acc){
+  try {
+    const me = await (await fetch('/api/auth/me')).json();
+    if (!me) {
+      setXp('—');
+      const note = $('end-signin-note');
+      if (note) note.style.display = 'block';
+      return;
+    }
+    const r = await fetch('/api/sets/' + COMBINED_IDS[0] + '/scores', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ game: GAME_ID, score: score, accuracy: acc, setIds: COMBINED_IDS })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (typeof d.xp_earned === 'number') setXp('+' + d.xp_earned);
+    else setXp('—');
+    if (d.leveled_up) showLevelUp(d.level);
+  } catch(e){ setXp('—'); }
+}
+
+function endGame(outOfLives){
+  if (ended) return;
+  ended = true;
+  phase = 'ended';
+  clearTimers();
+  cancelAnimationFrame(rafId);
+  clearMoles();
+  const acc = resolved ? Math.round(correctCount / resolved * 100) : 0;
+  $('screen-game').classList.add('hidden');
+  const s = $('screen-end');
+  s.classList.remove('hidden');
+  s.querySelector('h1').innerHTML = outOfLives ? 'The Moles <span class="accent">Win!</span>' : 'Burrow <span class="accent">Cleared!</span>';
+  SFX.play(outOfLives ? 'lose' : 'win');
+  $('finalscore').textContent = score;
+  $('finalcorrect').textContent = correctCount + '/' + resolved;
+  $('finalacc').textContent = acc + '%';
+  $('finalstreak').textContent = bestStreak;
+  $('rank').textContent = acc >= 90 ? 'S' : acc >= 75 ? 'A' : acc >= 60 ? 'B' : acc >= 40 ? 'C' : 'D';
+  const rev = $('review');
+  const seen = new Set();
+  const uniq = missed.filter(m => !seen.has(m.q) && seen.add(m.q));
+  if (!uniq.length) {
+    rev.innerHTML = '<p class="sub" style="text-align:center">🔥 Clean bonking, ace. Nothing to review.</p>';
+  } else {
+    rev.innerHTML = '<p class="sub"><b>These moles fooled you — review:</b></p>' + uniq.map(m =>
+      '<div class="missed-item"><b>' + m.q + '</b><br><span class="ans">Answer: ' + m.ans + '</span><br>' + m.why + '</div>'
+    ).join('');
+  }
+  submitScore(acc);
+}
+
+// ---- test hook (headless playtest driver) ----
+window.__mole = {
+  start: startGame,
+  tapHole: function(hole){
+    if (goldMole && goldMole.hole === hole) { tapGold(); return; }
+    const m = moles.find(m => m.hole === hole && !m.done);
+    if (m) tapMole(m);
+  },
+  state: function(){
+    return { phase: phase, paused: paused, score: score, lives: lives, streak: streak,
+             bestStreak: bestStreak, correctCount: correctCount, resolved: resolved,
+             totalQ: totalQ, ended: ended,
+             questionText: currentQ ? currentQ.q : null,
+             moles: moles.map(m => ({ hole: m.hole, text: m.text, correct: m.correct, up: m.up })),
+             goldUp: !!goldMole };
+  }
+};
+
+(function(){
+  SFX.renderBtn();
+  loadSet().then(set => {
+    document.getElementById('setinfo').textContent = set.title + ' · ' + set.questions.length + ' questions';
+    const btn = document.getElementById('playbtn');
+    btn.disabled = false; btn.textContent = '▶ Play';
+    return fetch('/api/auth/me').then(r => r.json());
+  }).then(me => {
+    if (!me) document.getElementById('signin-note').style.display = 'block';
+  }).catch(() => {
+    document.getElementById('setinfo').textContent = 'Couldn\'t load this question set.';
+  });
+})();
+</script>
+</body>
+</html>

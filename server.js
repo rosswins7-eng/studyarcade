@@ -103,6 +103,7 @@ const GAMES = [
   { id: 'math', subjects: null },
   { id: 'pop', subjects: null },
   { id: 'speed', subjects: null },
+  { id: 'mole', subjects: null },
 ];
 const GAME_IDS = GAMES.map((g) => g.id);
 
@@ -626,6 +627,8 @@ app.get('/api/games', (req, res) => {
       desc: 'Guess the hidden answer letter by letter — every wrong guess pops a balloon.' },
     { id: 'speed', title: 'Speed Type', icon: '🚀', subjects: null,
       desc: 'Type out real study material as fast as you can — WPM and accuracy tracked.' },
+    { id: 'mole', title: 'Mole Mash', icon: '🔨', subjects: null,
+      desc: 'Whack-a-mole with answers: moles pop up holding answer signs — bonk the correct one before they duck. Wrong bonk costs a heart, golden moles pay bonus points.' },
   ]);
 });
 
