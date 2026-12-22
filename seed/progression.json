@@ -591,5 +591,19 @@
   "Reading Comprehension: Science Passages I",
   "Reading Comprehension: Science Passages II",
   "Quantitative Reasoning: Algebra, Trig & Probability"
+ ],
+ "Statistics": [
+  "Data & Variables",
+  "Measuring Center",
+  "Spread, Shape & Position",
+  "Probability Basics",
+  "Random Variables & Binomial",
+  "The Normal Distribution",
+  "Sampling Distributions",
+  "Confidence Intervals",
+  "Hypothesis Testing Basics",
+  "Tests for Means & Proportions",
+  "Chi-Square & ANOVA",
+  "Correlation & Regression"
  ]
 }

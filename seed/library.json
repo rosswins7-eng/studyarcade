@@ -102185,5 +102185,2741 @@
     "explain": "The probability is (4/52)(3/51) = 12/2652 = 1/221."
    }
   ]
+ },
+ {
+  "title": "Data & Variables",
+  "subject": "Statistics",
+  "module": "stats-data-variables",
+  "description": "Types of variables, levels of measurement, sampling methods, and the biases that can wreck a study before it starts.",
+  "questions": [
+   {
+    "q": "A survey records each student's favorite color. What level of measurement is this?",
+    "options": [
+     "Interval",
+     "Ordinal",
+     "Ratio",
+     "Nominal"
+    ],
+    "answer": 3,
+    "explain": "Favorite color is a category with no natural order, which makes it nominal data."
+   },
+   {
+    "q": "Course grades recorded as A, B, C, D, F are what level of measurement?",
+    "options": [
+     "Binary",
+     "Ratio",
+     "Ordinal",
+     "Nominal"
+    ],
+    "answer": 2,
+    "explain": "The grades have a meaningful order but the gaps between them are not equal, so they are ordinal."
+   },
+   {
+    "q": "Which of these is a discrete quantitative variable?",
+    "options": [
+     "Height in inches",
+     "Temperature in degrees",
+     "Time to run a mile",
+     "Number of siblings"
+    ],
+    "answer": 3,
+    "explain": "Number of siblings is counted in whole numbers, so it is discrete. The others are measured on a continuous scale."
+   },
+   {
+    "q": "Which of these is a continuous quantitative variable?",
+    "options": [
+     "Number of cars in a lot",
+     "Number of correct answers",
+     "Weight of a package",
+     "Jersey number"
+    ],
+    "answer": 2,
+    "explain": "Weight can take any value in a range, so it is continuous. Jersey numbers are just labels."
+   },
+   {
+    "q": "A study tests whether sleep affects GPA. Sleep is the ___ variable and GPA is the ___ variable.",
+    "options": [
+     "response; explanatory",
+     "lurking; confounding",
+     "categorical; quantitative",
+     "explanatory; response"
+    ],
+    "answer": 3,
+    "explain": "The explanatory variable (sleep) is the one we think explains changes in the response variable (GPA)."
+   },
+   {
+    "q": "A researcher wants to know what all 20,000 students at a university think, so she surveys 200 of them. The 200 students are the:",
+    "options": [
+     "population",
+     "census",
+     "parameter",
+     "sample"
+    ],
+    "answer": 3,
+    "explain": "The sample is the part of the population actually studied. The population is all 20,000 students."
+   },
+   {
+    "q": "A number that describes a sample, like the average of the 200 students surveyed, is called a:",
+    "options": [
+     "variable",
+     "parameter",
+     "statistic",
+     "census value"
+    ],
+    "answer": 2,
+    "explain": "Statistics describe samples; parameters describe whole populations."
+   },
+   {
+    "q": "In a simple random sample (SRS) of size n, what is true?",
+    "options": [
+     "The researcher picks whoever is easiest to reach",
+     "Volunteers choose themselves",
+     "Every group of n individuals has an equal chance of being chosen",
+     "Every tenth person on a list is chosen"
+    ],
+    "answer": 2,
+    "explain": "An SRS gives every possible group of n individuals the same chance of selection."
+   },
+   {
+    "q": "A radio host asks listeners to call in and vote on an issue. The biggest problem with the results is:",
+    "options": [
+     "voluntary response bias",
+     "nonresponse",
+     "undercoverage",
+     "random sampling error"
+    ],
+    "answer": 0,
+    "explain": "People who feel strongly are far more likely to call in, so a voluntary response sample is badly biased."
+   },
+   {
+    "q": "A researcher surveys only students in her own classes about campus-wide opinions. This is a problem because it is a:",
+    "options": [
+     "cluster sample",
+     "simple random sample",
+     "convenience sample",
+     "stratified sample"
+    ],
+    "answer": 2,
+    "explain": "Sampling whoever is convenient rarely represents the whole population."
+   },
+   {
+    "q": "To survey a school, a researcher splits students by grade level and randomly samples 20 students from each grade. This is a:",
+    "options": [
+     "voluntary response sample",
+     "cluster sample",
+     "census",
+     "stratified random sample"
+    ],
+    "answer": 3,
+    "explain": "Stratified sampling divides the population into groups (strata) and samples from every group."
+   },
+   {
+    "q": "A quality inspector randomly selects 5 whole shipping crates and inspects every item inside them. This is a:",
+    "options": [
+     "systematic sample",
+     "simple random sample",
+     "stratified sample",
+     "cluster sample"
+    ],
+    "answer": 3,
+    "explain": "Cluster sampling randomly picks whole groups and studies everyone inside the chosen groups."
+   },
+   {
+    "q": "A study that observes people without imposing any treatment is called:",
+    "options": [
+     "a placebo trial",
+     "an experiment",
+     "an observational study",
+     "a census"
+    ],
+    "answer": 2,
+    "explain": "Observational studies only watch and record; experiments impose a treatment."
+   },
+   {
+    "q": "A variable that is linked to both the explanatory and response variables and can distort their apparent relationship is a:",
+    "options": [
+     "control variable",
+     "parameter",
+     "response variable",
+     "lurking (confounding) variable"
+    ],
+    "answer": 3,
+    "explain": "Confounding happens when a lurking variable is tangled up with the explanatory variable."
+   },
+   {
+    "q": "In a drug trial, some patients improve just because they believe they are being treated. This is the:",
+    "options": [
+     "placebo effect",
+     "placebo effect's control group",
+     "sampling bias",
+     "double-blind effect"
+    ],
+    "answer": 0,
+    "explain": "The placebo effect is improvement caused by belief in treatment rather than the treatment itself."
+   },
+   {
+    "q": "A study is double-blind when:",
+    "options": [
+     "the data analyst works alone",
+     "neither the subjects nor the researchers interacting with them know who gets which treatment",
+     "only the researchers know the treatments",
+     "only the subjects know their treatment"
+    ],
+    "answer": 1,
+    "explain": "Double-blinding keeps expectations from biasing results on both sides."
+   },
+   {
+    "q": "Why do experiments randomly assign subjects to treatments?",
+    "options": [
+     "To make the sample bigger",
+     "To avoid needing a control group",
+     "To guarantee every subject improves",
+     "To balance out lurking variables so cause-and-effect conclusions are possible"
+    ],
+    "answer": 3,
+    "explain": "Random assignment evens out lurking variables across groups, which is what lets experiments show causation."
+   },
+   {
+    "q": "A survey uses a phone book as its list, missing everyone with only a cell phone. This is:",
+    "options": [
+     "nonresponse bias",
+     "a placebo effect",
+     "undercoverage",
+     "response bias"
+    ],
+    "answer": 2,
+    "explain": "Undercoverage occurs when part of the population is left out of the sampling frame."
+   },
+   {
+    "q": "Many people chosen for a survey refuse to participate or can't be reached, skewing the results. This is:",
+    "options": [
+     "randomization failure",
+     "stratification",
+     "undercoverage",
+     "nonresponse bias"
+    ],
+    "answer": 3,
+    "explain": "Nonresponse bias happens when those who don't respond differ systematically from those who do."
+   },
+   {
+    "q": "A survey asks, 'Do you support the wasteful new tax plan?' The question itself pushes people toward 'no.' This is:",
+    "options": [
+     "wording (response) bias",
+     "undercoverage",
+     "voluntary response",
+     "a sampling error that shrinks with n"
+    ],
+    "answer": 0,
+    "explain": "Leading wording influences how people answer, which is a form of response bias."
+   }
+  ]
+ },
+ {
+  "title": "Measuring Center",
+  "subject": "Statistics",
+  "module": "stats-measuring-center",
+  "description": "Mean, median, mode, weighted averages, and percentiles — and which center to trust when data are skewed.",
+  "questions": [
+   {
+    "q": "What is the mean of 4, 6, 8, 10, 12?",
+    "options": [
+     "8",
+     "6",
+     "40",
+     "10"
+    ],
+    "answer": 0,
+    "explain": "Add them: 4+6+8+10+12 = 40, then divide by 5 to get 8."
+   },
+   {
+    "q": "What is the median of 3, 5, 9, 12, 20?",
+    "options": [
+     "9",
+     "9.8",
+     "12",
+     "5"
+    ],
+    "answer": 0,
+    "explain": "The median is the middle value of the ordered list, which is 9."
+   },
+   {
+    "q": "What is the median of 2, 4, 6, 8?",
+    "options": [
+     "4",
+     "20",
+     "6",
+     "5"
+    ],
+    "answer": 3,
+    "explain": "With an even count, average the two middle values: (4+6)/2 = 5."
+   },
+   {
+    "q": "What is the mode of 2, 3, 3, 5, 7, 7, 7?",
+    "options": [
+     "5",
+     "4.57",
+     "7",
+     "3"
+    ],
+    "answer": 2,
+    "explain": "The mode is the most frequent value: 7 appears three times."
+   },
+   {
+    "q": "In a right-skewed distribution, how do the mean and median usually compare?",
+    "options": [
+     "They are always equal",
+     "The mean is larger than the median",
+     "The median is larger than the mean",
+     "The mode is larger than both"
+    ],
+    "answer": 1,
+    "explain": "A long right tail pulls the mean up, while the median stays near the bulk of the data."
+   },
+   {
+    "q": "Household incomes are strongly right-skewed. Which is the better summary of a 'typical' income?",
+    "options": [
+     "The mean",
+     "The maximum",
+     "The median",
+     "The mode"
+    ],
+    "answer": 2,
+    "explain": "The median resists the pull of a few very high incomes, so it better represents the typical household."
+   },
+   {
+    "q": "A measure of center that is NOT strongly affected by outliers is called:",
+    "options": [
+     "normal",
+     "significant",
+     "unbiased",
+     "resistant"
+    ],
+    "answer": 3,
+    "explain": "The median and IQR are resistant; the mean and standard deviation are not."
+   },
+   {
+    "q": "If 5 is added to every value in a data set, the mean will:",
+    "options": [
+     "stay the same",
+     "be multiplied by 5",
+     "increase by 5",
+     "increase by 25"
+    ],
+    "answer": 2,
+    "explain": "Adding a constant shifts the whole distribution, so the mean shifts by the same amount."
+   },
+   {
+    "q": "A student scores 90 in a 3-credit course and 80 in a 1-credit course. Her weighted mean (GPA-style) is:",
+    "options": [
+     "88",
+     "85",
+     "87.5",
+     "86"
+    ],
+    "answer": 2,
+    "explain": "Weight by credits: (90x3 + 80x1) / 4 = 350/4 = 87.5."
+   },
+   {
+    "q": "Scoring at the 90th percentile means:",
+    "options": [
+     "you scored better than about 90% of the group",
+     "you got 90% of the questions right",
+     "90% of people scored better than you",
+     "your score was 90 points"
+    ],
+    "answer": 0,
+    "explain": "A percentile tells what percent of the group falls below your score."
+   },
+   {
+    "q": "Which measure of center is pulled most by a single extreme outlier?",
+    "options": [
+     "The mode",
+     "The mean",
+     "The first quartile",
+     "The median"
+    ],
+    "answer": 1,
+    "explain": "The mean uses every value, so one extreme value can drag it noticeably."
+   },
+   {
+    "q": "In a perfectly symmetric distribution, the mean and median are:",
+    "options": [
+     "approximately equal",
+     "impossible to compute",
+     "both equal to the mode's double",
+     "always far apart"
+    ],
+    "answer": 0,
+    "explain": "With symmetry, the balance point (mean) and the middle value (median) land in the same place."
+   },
+   {
+    "q": "The sum of the deviations of values from their mean always equals:",
+    "options": [
+     "0",
+     "1",
+     "the standard deviation",
+     "n - 1"
+    ],
+    "answer": 0,
+    "explain": "Positive and negative deviations from the mean cancel out exactly, by how the mean is defined."
+   },
+   {
+    "q": "If a distribution has median greater than mean, its shape is most likely:",
+    "options": [
+     "skewed right",
+     "bimodal",
+     "skewed left",
+     "symmetric"
+    ],
+    "answer": 2,
+    "explain": "A long left tail pulls the mean below the median, giving a left-skewed shape."
+   },
+   {
+    "q": "The mean of five numbers is 10. Four of them are 8, 9, 11, 12. The fifth number is:",
+    "options": [
+     "8",
+     "12",
+     "10",
+     "50"
+    ],
+    "answer": 2,
+    "explain": "The total must be 5 x 10 = 50. The four known numbers sum to 40, so the fifth is 50 - 40 = 10."
+   },
+   {
+    "q": "The first quartile Q1 is the same as which percentile?",
+    "options": [
+     "50th percentile",
+     "75th percentile",
+     "10th percentile",
+     "25th percentile"
+    ],
+    "answer": 3,
+    "explain": "Q1 cuts off the lowest 25% of the data, so it is the 25th percentile."
+   },
+   {
+    "q": "Which measure of center can be used with purely categorical (nominal) data?",
+    "options": [
+     "The mean",
+     "The mode",
+     "The median",
+     "The midrange"
+    ],
+    "answer": 1,
+    "explain": "Only the mode works for categories; means and medians require numbers or at least order."
+   },
+   {
+    "q": "What is the median of 10, 20, 30, 40, 50, 60?",
+    "options": [
+     "35",
+     "40",
+     "30",
+     "25"
+    ],
+    "answer": 0,
+    "explain": "Average the two middle values: (30+40)/2 = 35."
+   },
+   {
+    "q": "A quiz average after scores of 70, 80, and 90 is:",
+    "options": [
+     "75",
+     "80",
+     "240",
+     "85"
+    ],
+    "answer": 1,
+    "explain": "(70+80+90)/3 = 240/3 = 80."
+   },
+   {
+    "q": "Which of these is NOT a measure of center?",
+    "options": [
+     "Mode",
+     "Mean",
+     "Median",
+     "Range"
+    ],
+    "answer": 3,
+    "explain": "Range measures spread, not center."
+   }
+  ]
+ },
+ {
+  "title": "Spread, Shape & Position",
+  "subject": "Statistics",
+  "module": "stats-spread-shape-position",
+  "description": "Range, IQR, variance, standard deviation, the 1.5xIQR outlier rule, boxplots, and z-scores.",
+  "questions": [
+   {
+    "q": "What is the range of 5, 9, 14, 21, 25?",
+    "options": [
+     "30",
+     "25",
+     "20",
+     "14"
+    ],
+    "answer": 2,
+    "explain": "Range = max - min = 25 - 5 = 20."
+   },
+   {
+    "q": "The interquartile range (IQR) is computed as:",
+    "options": [
+     "Q1 - Q3",
+     "max - min",
+     "Q3 - Q1",
+     "the standard deviation squared"
+    ],
+    "answer": 2,
+    "explain": "The IQR is the spread of the middle 50% of the data: Q3 minus Q1."
+   },
+   {
+    "q": "Variance is measured in:",
+    "options": [
+     "no units ever",
+     "the same units as the data",
+     "percent",
+     "squared units of the original data"
+    ],
+    "answer": 3,
+    "explain": "Because deviations are squared, variance comes out in squared units — one reason we prefer the standard deviation."
+   },
+   {
+    "q": "Find the sample standard deviation of 2, 4, 6. (Mean is 4; use the n-1 denominator.)",
+    "options": [
+     "2.83",
+     "2",
+     "4",
+     "1.63"
+    ],
+    "answer": 1,
+    "explain": "Squared deviations: 4 + 0 + 4 = 8. Sample variance = 8/(3-1) = 4, so s = 2."
+   },
+   {
+    "q": "A data set has standard deviation 0. That means:",
+    "options": [
+     "the mean is 0",
+     "all values are identical",
+     "there are no outliers",
+     "the data are normally distributed"
+    ],
+    "answer": 1,
+    "explain": "Zero spread means every value equals the mean — all values are the same."
+   },
+   {
+    "q": "Using the 1.5 x IQR rule, a value is an outlier if it is:",
+    "options": [
+     "the largest value in the set",
+     "more than 1.5 IQRs beyond Q1 or Q3",
+     "below the median",
+     "more than 1.5 standard deviations from the mean"
+    ],
+    "answer": 1,
+    "explain": "The rule flags values below Q1 - 1.5(IQR) or above Q3 + 1.5(IQR)."
+   },
+   {
+    "q": "The five-number summary consists of:",
+    "options": [
+     "the five largest values",
+     "mean, median, mode, range, IQR",
+     "mean and standard deviation only",
+     "minimum, Q1, median, Q3, maximum"
+    ],
+    "answer": 3,
+    "explain": "Those five numbers are exactly what a boxplot displays."
+   },
+   {
+    "q": "A boxplot is most useful for showing:",
+    "options": [
+     "the mean and standard deviation",
+     "individual data values in time order",
+     "the five-number summary and possible outliers",
+     "the relationship between two variables"
+    ],
+    "answer": 2,
+    "explain": "Boxplots display the median, quartiles, extremes, and flagged outliers at a glance."
+   },
+   {
+    "q": "A test has mean 70 and standard deviation 10. A score of 85 has z-score:",
+    "options": [
+     "-1.5",
+     "1.5",
+     "0.85",
+     "15"
+    ],
+    "answer": 1,
+    "explain": "z = (85 - 70)/10 = 1.5, so the score is 1.5 standard deviations above the mean."
+   },
+   {
+    "q": "A z-score of -2 means the value is:",
+    "options": [
+     "2 points below the mean",
+     "in the 2nd percentile",
+     "an error",
+     "2 standard deviations below the mean"
+    ],
+    "answer": 3,
+    "explain": "The z-score counts standard deviations from the mean; negative means below it."
+   },
+   {
+    "q": "Data set A: 4, 5, 6. Data set B: 1, 5, 9. Both have mean 5. Which has the larger standard deviation?",
+    "options": [
+     "Neither has one",
+     "Data set A",
+     "They are equal",
+     "Data set B"
+    ],
+    "answer": 3,
+    "explain": "B's values are spread much farther from the center, so B has the larger standard deviation."
+   },
+   {
+    "q": "If every value in a data set is multiplied by 3, the standard deviation is:",
+    "options": [
+     "unchanged",
+     "increased by 3",
+     "multiplied by 9",
+     "multiplied by 3"
+    ],
+    "answer": 3,
+    "explain": "Multiplying scales the spread by the same factor; variance would be multiplied by 9."
+   },
+   {
+    "q": "If 10 is added to every value in a data set, the standard deviation:",
+    "options": [
+     "stays the same",
+     "becomes 10",
+     "is multiplied by 10",
+     "increases by 10"
+    ],
+    "answer": 0,
+    "explain": "Shifting every value moves the center but does not change the spread at all."
+   },
+   {
+    "q": "A distribution with a long tail stretching to the right is described as:",
+    "options": [
+     "skewed right (positively skewed)",
+     "symmetric",
+     "uniform",
+     "skewed left"
+    ],
+    "answer": 0,
+    "explain": "The skew is named for the direction of the long tail — to the right."
+   },
+   {
+    "q": "Which pair of statistics is resistant to outliers?",
+    "options": [
+     "Median and range",
+     "Median and IQR",
+     "Mean and range",
+     "Mean and standard deviation"
+    ],
+    "answer": 1,
+    "explain": "Median and IQR depend on positions, not extreme values, so outliers barely move them."
+   },
+   {
+    "q": "If Q1 = 20 and Q3 = 40, the IQR is:",
+    "options": [
+     "20",
+     "10",
+     "60",
+     "30"
+    ],
+    "answer": 0,
+    "explain": "IQR = Q3 - Q1 = 40 - 20 = 20."
+   },
+   {
+    "q": "With Q1 = 50 and Q3 = 70, is 105 an outlier by the 1.5 x IQR rule?",
+    "options": [
+     "Yes — the upper fence is 100",
+     "No — the upper fence is 120",
+     "No — 105 is within the quartiles",
+     "Only if the mean is below 50"
+    ],
+    "answer": 0,
+    "explain": "IQR = 20, so the upper fence is 70 + 1.5(20) = 100. Since 105 > 100, it is an outlier."
+   },
+   {
+    "q": "The standard deviation is:",
+    "options": [
+     "the variance squared",
+     "the average deviation",
+     "always larger than the variance",
+     "the square root of the variance"
+    ],
+    "answer": 3,
+    "explain": "Taking the square root returns spread to the original units of the data."
+   },
+   {
+    "q": "The total area under any density curve equals:",
+    "options": [
+     "the mean",
+     "it depends on the curve",
+     "100",
+     "1"
+    ],
+    "answer": 3,
+    "explain": "A density curve models proportions of all observations, so its total area must be 1 (100%)."
+   },
+   {
+    "q": "Two classes have the same mean exam score, but Class A has SD 3 and Class B has SD 12. What does that tell you?",
+    "options": [
+     "Class B's median is higher",
+     "Class B's scores are much more spread out",
+     "Class A has more students",
+     "Class B scored higher"
+    ],
+    "answer": 1,
+    "explain": "Standard deviation measures spread around the mean; B's scores vary far more."
+   }
+  ]
+ },
+ {
+  "title": "Probability Basics",
+  "subject": "Statistics",
+  "module": "stats-probability-basics",
+  "description": "Probability rules, complements, unions and intersections, independence, and conditional probability.",
+  "questions": [
+   {
+    "q": "A probability can be any number:",
+    "options": [
+     "between -1 and 1",
+     "greater than 0 with no upper limit",
+     "that is a whole number",
+     "between 0 and 1, inclusive"
+    ],
+    "answer": 3,
+    "explain": "Probabilities live on the 0-to-1 scale: 0 means impossible, 1 means certain."
+   },
+   {
+    "q": "If P(A) = 0.3, what is P(not A)?",
+    "options": [
+     "1.3",
+     "-0.3",
+     "0.7",
+     "0.3"
+    ],
+    "answer": 2,
+    "explain": "The complement rule: P(not A) = 1 - P(A) = 1 - 0.3 = 0.7."
+   },
+   {
+    "q": "What is the probability of flipping two heads in a row with a fair coin?",
+    "options": [
+     "0.5",
+     "0.125",
+     "0.25",
+     "0.75"
+    ],
+    "answer": 2,
+    "explain": "Independent flips multiply: 0.5 x 0.5 = 0.25."
+   },
+   {
+    "q": "What is the probability of rolling a 4 on one roll of a fair six-sided die?",
+    "options": [
+     "1/6",
+     "1/4",
+     "1/36",
+     "4/6"
+    ],
+    "answer": 0,
+    "explain": "One favorable face out of six equally likely faces: 1/6."
+   },
+   {
+    "q": "Events A and B are mutually exclusive (disjoint), with P(A) = 0.2 and P(B) = 0.3. What is P(A or B)?",
+    "options": [
+     "0.1",
+     "0.5",
+     "0.44",
+     "0.06"
+    ],
+    "answer": 1,
+    "explain": "For disjoint events, just add: 0.2 + 0.3 = 0.5. They can't happen together, so nothing is double-counted."
+   },
+   {
+    "q": "P(A) = 0.5, P(B) = 0.4, and P(A and B) = 0.2. What is P(A or B)?",
+    "options": [
+     "0.2",
+     "0.9",
+     "0.7",
+     "0.6"
+    ],
+    "answer": 2,
+    "explain": "General addition rule: 0.5 + 0.4 - 0.2 = 0.7. Subtract the overlap so it isn't counted twice."
+   },
+   {
+    "q": "Two events are independent when:",
+    "options": [
+     "they cannot happen at the same time",
+     "their probabilities add to 1",
+     "knowing one occurred does not change the probability of the other",
+     "they are the same event"
+    ],
+    "answer": 2,
+    "explain": "Independence means one event gives no information about the other. (Events that can't co-occur are disjoint, which is different.)"
+   },
+   {
+    "q": "A and B are independent with P(A) = 0.5 and P(B) = 0.4. What is P(A and B)?",
+    "options": [
+     "0.1",
+     "0.9",
+     "0.45",
+     "0.2"
+    ],
+    "answer": 3,
+    "explain": "For independent events, multiply: 0.5 x 0.4 = 0.2."
+   },
+   {
+    "q": "The notation P(A | B) means:",
+    "options": [
+     "the probability of A given that B has occurred",
+     "the probability that A causes B",
+     "the probability of A or B",
+     "the probability of A and B"
+    ],
+    "answer": 0,
+    "explain": "The vertical bar means 'given' — it's a conditional probability, restricting attention to cases where B happened."
+   },
+   {
+    "q": "The complement of 'at least one success' is:",
+    "options": [
+     "exactly one success",
+     "no successes at all",
+     "all successes",
+     "at most one success"
+    ],
+    "answer": 1,
+    "explain": "'At least one' fails only when there are zero successes, which makes 'none' its complement."
+   },
+   {
+    "q": "What is the probability of getting at least one head in two fair coin flips?",
+    "options": [
+     "0.25",
+     "0.5",
+     "1",
+     "0.75"
+    ],
+    "answer": 3,
+    "explain": "Use the complement: 1 - P(no heads) = 1 - 0.25 = 0.75."
+   },
+   {
+    "q": "What is the probability of drawing an ace from a standard 52-card deck?",
+    "options": [
+     "1/4",
+     "1/52",
+     "1/13",
+     "4/13"
+    ],
+    "answer": 2,
+    "explain": "There are 4 aces out of 52 cards: 4/52 = 1/13."
+   },
+   {
+    "q": "The law of large numbers says that as you repeat a chance process more and more times:",
+    "options": [
+     "each outcome becomes equally likely",
+     "the probability of each outcome grows",
+     "the observed proportion of an outcome gets closer to its true probability",
+     "outcomes must even out in the short run"
+    ],
+    "answer": 2,
+    "explain": "In the long run, observed frequencies settle near the true probabilities — but short runs can be far off."
+   },
+   {
+    "q": "After a coin lands heads five times in a row, a gambler bets heavily on tails 'because it's due.' This is wrong because:",
+    "options": [
+     "five heads is impossible",
+     "each flip is independent — the coin has no memory",
+     "the probability of tails drops to 0",
+     "tails is actually less likely now"
+    ],
+    "answer": 1,
+    "explain": "Independent trials don't remember the past; the chance of tails is still 0.5."
+   },
+   {
+    "q": "Two cards are drawn without replacement. What is the probability both are aces?",
+    "options": [
+     "1/26",
+     "1/221",
+     "1/169",
+     "8/52"
+    ],
+    "answer": 1,
+    "explain": "Multiply the conditional probabilities: (4/52) x (3/51) = 12/2652 = 1/221."
+   },
+   {
+    "q": "Which statement about disjoint and independent events is TRUE?",
+    "options": [
+     "Independent events are always disjoint",
+     "Disjoint events must have probability 0",
+     "Disjoint and independent mean the same thing",
+     "Two disjoint events with positive probabilities can never be independent"
+    ],
+    "answer": 3,
+    "explain": "If disjoint events could still be independent, knowing one happened wouldn't change the other — but it drops it to 0. So they are dependent."
+   },
+   {
+    "q": "In any valid probability model, the probabilities of all possible outcomes must:",
+    "options": [
+     "all be equal",
+     "sum to 100 or more",
+     "each be less than 0.5",
+     "sum to exactly 1"
+    ],
+    "answer": 3,
+    "explain": "The outcomes cover everything that can happen, so their probabilities total 1."
+   },
+   {
+    "q": "Why do statisticians use random simulation?",
+    "options": [
+     "To prove a probability exactly",
+     "To avoid collecting any data forever",
+     "To make events independent",
+     "To estimate a probability by running many random trials of a chance process"
+    ],
+    "answer": 3,
+    "explain": "Simulation imitates the process with random numbers; the long-run frequency estimates the true probability."
+   },
+   {
+    "q": "A weather forecast says P(rain tomorrow) = 0.8. The best interpretation is:",
+    "options": [
+     "in the long run, about 80% of days with forecasts like this get rain",
+     "there is an 80% chance the forecast is wrong",
+     "it will rain for 80% of the day",
+     "rain is guaranteed"
+    ],
+    "answer": 0,
+    "explain": "A probability is a long-run relative frequency, not a fraction of the day or a guarantee."
+   },
+   {
+    "q": "An event with probability exactly 0 is:",
+    "options": [
+     "just very unlikely",
+     "impossible — it never happens",
+     "the complement of everything",
+     "certain to happen eventually"
+    ],
+    "answer": 1,
+    "explain": "Probability 0 means the event cannot occur in this model."
+   }
+  ]
+ },
+ {
+  "title": "Random Variables & Binomial",
+  "subject": "Statistics",
+  "module": "stats-random-variables-binomial",
+  "description": "Discrete and continuous random variables, expected value, and the binomial setting.",
+  "questions": [
+   {
+    "q": "A random variable is:",
+    "options": [
+     "any unknown in an equation",
+     "a numerical outcome of a chance process",
+     "a biased measurement",
+     "a variable chosen by the researcher"
+    ],
+    "answer": 1,
+    "explain": "Random variables assign a number to each outcome of a random process."
+   },
+   {
+    "q": "Which of these is a DISCRETE random variable?",
+    "options": [
+     "Number of heads in 10 coin flips",
+     "Time to finish a race",
+     "Exact height of a student",
+     "Weight of a newborn"
+    ],
+    "answer": 0,
+    "explain": "Counts are discrete — they take separate, countable values. Measurements like height and time are continuous."
+   },
+   {
+    "q": "X takes values 0, 1, 2 with probabilities 0.5, 0.3, 0.2. What is E(X)?",
+    "options": [
+     "0.7",
+     "1.5",
+     "1.0",
+     "0.5"
+    ],
+    "answer": 0,
+    "explain": "E(X) = 0(0.5) + 1(0.3) + 2(0.2) = 0 + 0.3 + 0.4 = 0.7."
+   },
+   {
+    "q": "A game with expected value 0 is called:",
+    "options": [
+     "a binomial game",
+     "a certain game",
+     "a fair game",
+     "a winning game"
+    ],
+    "answer": 2,
+    "explain": "Fair means neither side has a long-run advantage — the expected gain is zero."
+   },
+   {
+    "q": "What is the expected value of one roll of a fair die?",
+    "options": [
+     "6",
+     "4",
+     "3.5",
+     "3"
+    ],
+    "answer": 2,
+    "explain": "Average of 1 through 6: (1+2+3+4+5+6)/6 = 21/6 = 3.5."
+   },
+   {
+    "q": "Which is NOT required for a binomial setting?",
+    "options": [
+     "A fixed number of trials",
+     "Each trial has two outcomes with the same success probability",
+     "Outcomes must be equally likely",
+     "Trials are independent"
+    ],
+    "answer": 2,
+    "explain": "Success probability must stay the same, but it doesn't have to be 0.5 — successes need not be equally likely."
+   },
+   {
+    "q": "In a binomial setting with n = 20 and p = 0.5, the mean number of successes is:",
+    "options": [
+     "5",
+     "10",
+     "20",
+     "0.5"
+    ],
+    "answer": 1,
+    "explain": "Mean = np = 20 x 0.5 = 10."
+   },
+   {
+    "q": "In a binomial setting with n = 100 and p = 0.5, the standard deviation of the count is:",
+    "options": [
+     "25",
+     "10",
+     "50",
+     "5"
+    ],
+    "answer": 3,
+    "explain": "SD = sqrt(np(1-p)) = sqrt(100 x 0.5 x 0.5) = sqrt(25) = 5."
+   },
+   {
+    "q": "What is the probability of exactly 2 heads in 3 fair coin flips?",
+    "options": [
+     "2/3",
+     "1/2",
+     "3/8",
+     "1/8"
+    ],
+    "answer": 2,
+    "explain": "There are 3 orders with exactly two heads (HHT, HTH, THH) out of 8 equally likely outcomes: 3/8."
+   },
+   {
+    "q": "A geometric setting differs from a binomial setting because:",
+    "options": [
+     "there are three outcomes per trial",
+     "the number of trials is not fixed — you count trials until the first success",
+     "trials are dependent",
+     "the probability changes every trial"
+    ],
+    "answer": 1,
+    "explain": "Geometric counts how long until the first success; binomial counts successes in a fixed number of trials."
+   },
+   {
+    "q": "The expected value of a random variable is best interpreted as:",
+    "options": [
+     "the outcome you should bet everything on",
+     "the long-run average over many repetitions",
+     "the maximum possible outcome",
+     "the most likely single outcome"
+    ],
+    "answer": 1,
+    "explain": "Expected value is a long-run average — any single trial can land far from it."
+   },
+   {
+    "q": "If X and Y are independent, the variance of X + Y is:",
+    "options": [
+     "Var(X) - Var(Y)",
+     "sqrt(Var(X) + Var(Y))",
+     "Var(X) x Var(Y)",
+     "Var(X) + Var(Y)"
+    ],
+    "answer": 3,
+    "explain": "Variances of independent random variables add; standard deviations do not."
+   },
+   {
+    "q": "X has SD 3 and Y has SD 4, and they are independent. The SD of X + Y is:",
+    "options": [
+     "25",
+     "7",
+     "5",
+     "12"
+    ],
+    "answer": 2,
+    "explain": "Add variances: 9 + 16 = 25, then take the square root: 5. (You can't just add the SDs.)"
+   },
+   {
+    "q": "If every value of X is doubled to make a new variable 2X, then E(2X) is:",
+    "options": [
+     "2 x E(X)",
+     "4 x E(X)",
+     "unchanged",
+     "E(X) + 2"
+    ],
+    "answer": 0,
+    "explain": "Multiplying a random variable by a constant multiplies its expected value by the same constant."
+   },
+   {
+    "q": "For any two random variables X and Y, E(X + Y) equals:",
+    "options": [
+     "E(X) + E(Y), always",
+     "it cannot be determined",
+     "E(X) x E(Y)",
+     "E(X) + E(Y) only if independent"
+    ],
+    "answer": 0,
+    "explain": "Expected values always add — independence is not required (unlike variances)."
+   },
+   {
+    "q": "A lottery ticket costs $2 and has an expected payout of $0.90. In the long run, a regular player will:",
+    "options": [
+     "break even",
+     "lose about $1.10 per ticket on average",
+     "win about $1.10 per ticket",
+     "win, because someone has to"
+    ],
+    "answer": 1,
+    "explain": "Expected net gain = 0.90 - 2.00 = -$1.10 per ticket, so the long-run average is a loss."
+   },
+   {
+    "q": "Which requirement must a probability distribution satisfy?",
+    "options": [
+     "Probabilities must increase with the value",
+     "The largest probability must be 1",
+     "All probabilities must be equal",
+     "Each probability is between 0 and 1, and all probabilities sum to 1"
+    ],
+    "answer": 3,
+    "explain": "Those two rules define every valid probability distribution."
+   },
+   {
+    "q": "A binomial random variable has n = 10 and p = 0.3. Its mean is:",
+    "options": [
+     "7",
+     "30",
+     "0.3",
+     "3"
+    ],
+    "answer": 3,
+    "explain": "Mean = np = 10 x 0.3 = 3 successes."
+   },
+   {
+    "q": "Which situation is NOT binomial?",
+    "options": [
+     "Asking 50 random voters and counting supporters",
+     "Flipping a coin 20 times and counting heads",
+     "Drawing cards without replacement and counting aces",
+     "Rolling a die 12 times and counting sixes"
+    ],
+    "answer": 2,
+    "explain": "Without replacement from a deck, the success probability changes after each draw, breaking the binomial conditions."
+   },
+   {
+    "q": "If X has standard deviation 2, the standard deviation of 3X is:",
+    "options": [
+     "5",
+     "18",
+     "2",
+     "6"
+    ],
+    "answer": 3,
+    "explain": "Multiplying by 3 multiplies the SD by 3: 2 x 3 = 6. (The variance is multiplied by 9.)"
+   }
+  ]
+ },
+ {
+  "title": "The Normal Distribution",
+  "subject": "Statistics",
+  "module": "stats-normal-distribution",
+  "description": "The empirical rule, z-scores, percentiles, and finding areas under the normal curve.",
+  "questions": [
+   {
+    "q": "A normal curve is:",
+    "options": [
+     "centered at its largest value",
+     "skewed right",
+     "symmetric and bell-shaped, centered at its mean",
+     "flat across all values"
+    ],
+    "answer": 2,
+    "explain": "The normal distribution is a symmetric bell curve with mean = median at the center."
+   },
+   {
+    "q": "According to the empirical rule, about what percent of values in a normal distribution fall within 1 standard deviation of the mean?",
+    "options": [
+     "95%",
+     "68%",
+     "50%",
+     "99.7%"
+    ],
+    "answer": 1,
+    "explain": "The 68-95-99.7 rule: about 68% within 1 SD, 95% within 2, and 99.7% within 3."
+   },
+   {
+    "q": "About what percent of values fall within 2 standard deviations of the mean in a normal distribution?",
+    "options": [
+     "68%",
+     "95%",
+     "90%",
+     "99.7%"
+    ],
+    "answer": 1,
+    "explain": "Within 2 SDs captures about 95% of a normal distribution."
+   },
+   {
+    "q": "About what percent of values fall within 3 standard deviations of the mean?",
+    "options": [
+     "100%",
+     "99.7%",
+     "97.5%",
+     "95%"
+    ],
+    "answer": 1,
+    "explain": "Almost everything — 99.7% — lies within 3 standard deviations of the mean."
+   },
+   {
+    "q": "Scores have mean 80 and SD 5. What is the z-score of a score of 90?",
+    "options": [
+     "10",
+     "-2",
+     "0.5",
+     "2"
+    ],
+    "answer": 3,
+    "explain": "z = (90 - 80)/5 = 2: the score is 2 standard deviations above the mean."
+   },
+   {
+    "q": "A z-score of 0 means the value:",
+    "options": [
+     "is an outlier",
+     "equals the mean",
+     "is impossible",
+     "is the smallest value"
+    ],
+    "answer": 1,
+    "explain": "z = 0 sits exactly at the center of the distribution."
+   },
+   {
+    "q": "For a standard normal variable Z, P(Z < 0) equals:",
+    "options": [
+     "0.25",
+     "0",
+     "0.5",
+     "1"
+    ],
+    "answer": 2,
+    "explain": "Half the area of a symmetric curve lies below its center at 0."
+   },
+   {
+    "q": "About what percent of a normal distribution lies MORE than 1 standard deviation above the mean?",
+    "options": [
+     "2.5%",
+     "16%",
+     "32%",
+     "34%"
+    ],
+    "answer": 1,
+    "explain": "About 32% lies outside 1 SD total, split evenly between the two tails: 16% above."
+   },
+   {
+    "q": "A z-score of 1 is approximately which percentile?",
+    "options": [
+     "97th",
+     "50th",
+     "68th",
+     "84th"
+    ],
+    "answer": 3,
+    "explain": "50% below the mean plus about 34% between the mean and z = 1 gives roughly the 84th percentile."
+   },
+   {
+    "q": "About what percent of values fall between z = -1 and z = 1?",
+    "options": [
+     "34%",
+     "50%",
+     "68%",
+     "95%"
+    ],
+    "answer": 2,
+    "explain": "That's exactly the 'within 1 standard deviation' band of the empirical rule: 68%."
+   },
+   {
+    "q": "Adult heights are roughly normal with mean 70 inches and SD 3 inches. About 95% of heights fall between:",
+    "options": [
+     "70 and 76 inches",
+     "67 and 73 inches",
+     "64 and 76 inches",
+     "61 and 79 inches"
+    ],
+    "answer": 2,
+    "explain": "95% falls within 2 SDs: 70 +/- 2(3) = 64 to 76 inches."
+   },
+   {
+    "q": "The standard normal distribution has mean and standard deviation:",
+    "options": [
+     "0 and 1",
+     "100 and 15",
+     "0 and 0",
+     "1 and 0"
+    ],
+    "answer": 0,
+    "explain": "Standardizing converts any normal distribution to the N(0,1) scale."
+   },
+   {
+    "q": "Maya scores z = 1.5 on a math test and z = 1.2 on an English test. On which test did she do better relative to her class?",
+    "options": [
+     "English",
+     "Math",
+     "They are equal",
+     "It cannot be compared with z-scores"
+    ],
+    "answer": 1,
+    "explain": "Z-scores put both tests on the same scale: 1.5 SDs above the mean beats 1.2 SDs above."
+   },
+   {
+    "q": "The total area under a normal curve is:",
+    "options": [
+     "equal to the mean",
+     "equal to the standard deviation",
+     "100",
+     "1"
+    ],
+    "answer": 3,
+    "explain": "Like every density curve, the normal curve has total area 1, representing 100% of the distribution."
+   },
+   {
+    "q": "Which data set would a normal model fit WORST?",
+    "options": [
+     "Measurement errors of a scale",
+     "IQ scores",
+     "Heights of adult women",
+     "Household incomes in a city (strongly right-skewed)"
+    ],
+    "answer": 3,
+    "explain": "The normal model is symmetric; strongly skewed income data breaks that symmetry badly."
+   },
+   {
+    "q": "About what percent of a normal distribution lies above z = 2?",
+    "options": [
+     "16%",
+     "5%",
+     "2.5%",
+     "0.3%"
+    ],
+    "answer": 2,
+    "explain": "About 5% lies outside 2 SDs in both tails combined, so roughly 2.5% lies above z = 2."
+   },
+   {
+    "q": "The value at the 97.5th percentile of a normal distribution is about:",
+    "options": [
+     "equal to the mean",
+     "2 standard deviations above the mean",
+     "1 standard deviation above the mean",
+     "3 standard deviations above the mean"
+    ],
+    "answer": 1,
+    "explain": "With 2.5% above it, the 97.5th percentile sits near z = 2 (more precisely 1.96)."
+   },
+   {
+    "q": "Roughly what percent of values in a normal distribution fall OUTSIDE 3 standard deviations of the mean?",
+    "options": [
+     "3%",
+     "0%",
+     "0.3%",
+     "5%"
+    ],
+    "answer": 2,
+    "explain": "Since 99.7% fall inside, only about 0.3% fall outside — values beyond 3 SDs are rare."
+   },
+   {
+    "q": "A value with z = -0.5 is:",
+    "options": [
+     "an outlier",
+     "at the 50th percentile",
+     "half a point below the mean",
+     "half a standard deviation below the mean"
+    ],
+    "answer": 3,
+    "explain": "Negative z means below the mean, and 0.5 is the distance measured in standard deviations."
+   },
+   {
+    "q": "Why do we standardize values into z-scores?",
+    "options": [
+     "To change the shape of the distribution",
+     "To remove outliers",
+     "To compare values from different distributions on a common scale",
+     "To make the data normal"
+    ],
+    "answer": 2,
+    "explain": "Z-scores express every value as 'standard deviations from its mean,' making cross-distribution comparisons fair. Standardizing doesn't change the shape."
+   }
+  ]
+ },
+ {
+  "title": "Sampling Distributions",
+  "subject": "Statistics",
+  "module": "stats-sampling-distributions",
+  "description": "What happens when you sample again and again: the Central Limit Theorem, standard error, and unbiased statistics.",
+  "questions": [
+   {
+    "q": "A sampling distribution is:",
+    "options": [
+     "the distribution of one sample's data",
+     "the distribution of a statistic over all possible samples of the same size",
+     "a distribution that is always normal",
+     "the distribution of the population"
+    ],
+    "answer": 1,
+    "explain": "Imagine taking every possible sample and computing the statistic each time — that distribution is the sampling distribution."
+   },
+   {
+    "q": "The Central Limit Theorem says that as the sample size n grows, the sampling distribution of the sample mean:",
+    "options": [
+     "becomes approximately normal, whatever the population's shape",
+     "has a larger standard deviation",
+     "stays exactly like the population",
+     "becomes more skewed"
+    ],
+    "answer": 0,
+    "explain": "The CLT is why normal-based methods work even for non-normal populations, once n is large enough."
+   },
+   {
+    "q": "A population has SD 20. The standard error of the mean for samples of size 100 is:",
+    "options": [
+     "0.2",
+     "2",
+     "20",
+     "200"
+    ],
+    "answer": 1,
+    "explain": "SE = sigma/sqrt(n) = 20/sqrt(100) = 20/10 = 2."
+   },
+   {
+    "q": "What happens to the standard error of the sample mean when the sample size increases?",
+    "options": [
+     "It increases",
+     "It equals the population SD",
+     "It decreases — averages vary less",
+     "It stays the same"
+    ],
+    "answer": 2,
+    "explain": "Bigger samples average out more noise, so sample means cluster tighter around the true mean."
+   },
+   {
+    "q": "The mean of the sampling distribution of the sample mean x-bar equals:",
+    "options": [
+     "zero",
+     "the sample mean of one sample",
+     "the population mean mu",
+     "the population standard deviation"
+    ],
+    "answer": 2,
+    "explain": "On average, x-bar hits mu exactly — that's what makes it unbiased."
+   },
+   {
+    "q": "A statistic is called unbiased when:",
+    "options": [
+     "its standard error is zero",
+     "it comes from a large sample",
+     "its sampling distribution is centered at the true parameter",
+     "it gives the same value for every sample"
+    ],
+    "answer": 2,
+    "explain": "Unbiased means no systematic over- or under-estimating — the center of its sampling distribution is the parameter."
+   },
+   {
+    "q": "Compared with samples of size 10, samples of size 100 from the same population produce sample means that are:",
+    "options": [
+     "always exactly mu",
+     "much less variable",
+     "much more variable",
+     "equally variable"
+    ],
+    "answer": 1,
+    "explain": "Variability of the mean shrinks like 1/sqrt(n), so n = 100 averages are far steadier."
+   },
+   {
+    "q": "A common rule of thumb says the CLT gives a good normal approximation for the sample mean when:",
+    "options": [
+     "the population is already symmetric at any n",
+     "the sample is 10% of the population",
+     "n is at least about 30 (more if the population is very skewed)",
+     "n is at least 5"
+    ],
+    "answer": 2,
+    "explain": "Thirty is the usual benchmark; heavily skewed populations need more."
+   },
+   {
+    "q": "The mean of the sampling distribution of the sample proportion p-hat equals:",
+    "options": [
+     "the population proportion p",
+     "the sample proportion",
+     "0.5",
+     "1 - p"
+    ],
+    "answer": 0,
+    "explain": "P-hat is an unbiased estimator of p: its sampling distribution centers on the true proportion."
+   },
+   {
+    "q": "The standard error of p-hat when p = 0.5 and n = 100 is:",
+    "options": [
+     "0.25",
+     "0.005",
+     "0.5",
+     "0.05"
+    ],
+    "answer": 3,
+    "explain": "SE = sqrt(p(1-p)/n) = sqrt(0.25/100) = sqrt(0.0025) = 0.05."
+   },
+   {
+    "q": "In a sample of 200 voters, 60 support a measure. The sample proportion p-hat is:",
+    "options": [
+     "0.30",
+     "0.60",
+     "3.33",
+     "0.06"
+    ],
+    "answer": 0,
+    "explain": "P-hat = 60/200 = 0.30."
+   },
+   {
+    "q": "A sampling method can produce statistics with large variability but no bias. This means:",
+    "options": [
+     "the sample size is too large",
+     "the statistics are always wrong in the same direction",
+     "the statistics equal the parameter",
+     "the statistics are centered on the truth but spread out widely"
+    ],
+    "answer": 3,
+    "explain": "Bias is about the center; variability is about the spread. A method can be right on average yet imprecise."
+   },
+   {
+    "q": "To cut the standard error of the mean in half, the sample size must be:",
+    "options": [
+     "multiplied by 4",
+     "increased by 10",
+     "increased by 50%",
+     "doubled"
+    ],
+    "answer": 0,
+    "explain": "SE shrinks with sqrt(n): halving it needs sqrt(n) to double, so n must quadruple."
+   },
+   {
+    "q": "If the population itself is exactly normal, the sampling distribution of x-bar is:",
+    "options": [
+     "never normal",
+     "normal only when n is large",
+     "uniform",
+     "normal for every sample size n"
+    ],
+    "answer": 3,
+    "explain": "Averages of normal data are normal at any n — the CLT is only needed for non-normal populations."
+   },
+   {
+    "q": "How is the standard error different from the standard deviation of the population?",
+    "options": [
+     "The standard error describes the spread of a statistic over samples; the population SD describes spread of individuals",
+     "They are the same thing",
+     "Standard deviation is only for samples",
+     "Standard error is always larger"
+    ],
+    "answer": 0,
+    "explain": "SD measures how individuals vary; SE measures how a sample statistic varies from sample to sample."
+   },
+   {
+    "q": "As n grows without bound, the sample mean x-bar gets closer and closer to mu. This is:",
+    "options": [
+     "the Central Limit Theorem",
+     "the law of large numbers",
+     "the empirical rule",
+     "a Type I error"
+    ],
+    "answer": 1,
+    "explain": "The law of large numbers describes the statistic converging to the parameter; the CLT describes the shape of its distribution."
+   },
+   {
+    "q": "What is the most effective way to reduce the variability of a sample statistic?",
+    "options": [
+     "Increase the population size",
+     "Increase the sample size",
+     "Use a more expensive survey firm",
+     "Round the results"
+    ],
+    "answer": 1,
+    "explain": "Sampling variability is driven by n, not by how big the population is."
+   },
+   {
+    "q": "The normal approximation for p-hat works well when the expected counts of successes and failures (np and n(1-p)) are:",
+    "options": [
+     "equal to n",
+     "both exactly 10",
+     "both at least about 10",
+     "less than 5"
+    ],
+    "answer": 2,
+    "explain": "The success-failure condition (roughly 10 each) keeps the sampling distribution close enough to normal."
+   },
+   {
+    "q": "A sample of size 1 has a sampling distribution for x-bar that:",
+    "options": [
+     "is always normal",
+     "is centered at 0",
+     "has zero standard error",
+     "looks exactly like the population distribution"
+    ],
+    "answer": 3,
+    "explain": "With n = 1, the 'mean' is just one observation, so its distribution is the population's own distribution."
+   },
+   {
+    "q": "A statistic with a small standard error is desirable because:",
+    "options": [
+     "it removes the need for random sampling",
+     "repeated samples give similar values, so estimates are precise",
+     "it guarantees the statistic is unbiased",
+     "it makes the population normal"
+    ],
+    "answer": 1,
+    "explain": "Small SE means the estimate is stable from sample to sample — though bias is a separate issue."
+   }
+  ]
+ },
+ {
+  "title": "Confidence Intervals",
+  "subject": "Statistics",
+  "module": "stats-confidence-intervals",
+  "description": "Building and interpreting confidence intervals for means and proportions, margin of error, and sample-size planning.",
+  "questions": [
+   {
+    "q": "The purpose of a confidence interval is to:",
+    "options": [
+     "estimate a population parameter with a range of plausible values",
+     "prove the parameter equals the sample statistic",
+     "test whether a claim is popular",
+     "describe the spread of the sample data"
+    ],
+    "answer": 0,
+    "explain": "A CI turns a single estimate into a range that accounts for sampling uncertainty."
+   },
+   {
+    "q": "A 95% confidence interval is correctly interpreted as:",
+    "options": [
+     "we are 95% sure the sample mean is right",
+     "there is a 95% probability the parameter is in this specific interval",
+     "95% of the data falls in the interval",
+     "the method captures the true parameter in about 95% of all samples"
+    ],
+    "answer": 3,
+    "explain": "Confidence is about the long-run success rate of the method, not a probability for one computed interval."
+   },
+   {
+    "q": "The margin of error in a confidence interval equals:",
+    "options": [
+     "critical value x standard error",
+     "the sample standard deviation",
+     "the sample size divided by 2",
+     "1 - confidence level"
+    ],
+    "answer": 0,
+    "explain": "ME = z* (or t*) times the standard error of the statistic."
+   },
+   {
+    "q": "A sample mean is 50 with margin of error 4. The confidence interval is:",
+    "options": [
+     "(46, 54)",
+     "(42, 58)",
+     "(50, 54)",
+     "(4, 50)"
+    ],
+    "answer": 0,
+    "explain": "Estimate +/- ME: 50 - 4 = 46 to 50 + 4 = 54."
+   },
+   {
+    "q": "Comparing a 99% CI with a 95% CI from the same data, the 99% interval will be:",
+    "options": [
+     "the same width",
+     "centered somewhere else",
+     "wider",
+     "narrower"
+    ],
+    "answer": 2,
+    "explain": "More confidence demands a bigger margin of error, so the interval widens."
+   },
+   {
+    "q": "Which change makes a confidence interval NARROWER?",
+    "options": [
+     "Increasing the confidence level",
+     "Increasing the sample size",
+     "Increasing the population SD",
+     "Decreasing the sample size"
+    ],
+    "answer": 1,
+    "explain": "Larger n shrinks the standard error, which shrinks the margin of error."
+   },
+   {
+    "q": "If the sample size is multiplied by 4, the margin of error becomes:",
+    "options": [
+     "unchanged",
+     "half as large",
+     "one quarter as large",
+     "twice as large"
+    ],
+    "answer": 1,
+    "explain": "ME is proportional to 1/sqrt(n), so quadrupling n halves it."
+   },
+   {
+    "q": "The critical value z* for a 95% confidence interval is:",
+    "options": [
+     "1.00",
+     "1.96",
+     "1.645",
+     "2.576"
+    ],
+    "answer": 1,
+    "explain": "95% central area leaves 2.5% in each tail, giving z* = 1.96."
+   },
+   {
+    "q": "The critical value z* for a 90% confidence interval is about:",
+    "options": [
+     "1.645",
+     "1.96",
+     "2.326",
+     "1.28"
+    ],
+    "answer": 0,
+    "explain": "For 90% confidence, z* is approximately 1.645."
+   },
+   {
+    "q": "A sample proportion is 0.60 with margin of error 0.05. The interval is:",
+    "options": [
+     "(0.55, 0.65)",
+     "(0.50, 0.70)",
+     "(0.60, 0.65)",
+     "(0.05, 0.60)"
+    ],
+    "answer": 0,
+    "explain": "0.60 +/- 0.05 gives 0.55 to 0.65."
+   },
+   {
+    "q": "The values inside a confidence interval are best described as:",
+    "options": [
+     "plausible values for the population parameter",
+     "possible sample sizes",
+     "the middle 95% of the data",
+     "values the sample statistic could take"
+    ],
+    "answer": 0,
+    "explain": "The interval collects parameter values consistent with the data at that confidence level."
+   },
+   {
+    "q": "When the population SD is unknown and we estimate it with the sample SD s, we use:",
+    "options": [
+     "a uniform distribution",
+     "the t distribution",
+     "the chi-square distribution",
+     "the binomial distribution"
+    ],
+    "answer": 1,
+    "explain": "Using s adds uncertainty, and the t distribution's heavier tails account for it."
+   },
+   {
+    "q": "A one-sample t interval with n = 21 has how many degrees of freedom?",
+    "options": [
+     "20",
+     "21",
+     "42",
+     "19"
+    ],
+    "answer": 0,
+    "explain": "Degrees of freedom for a one-sample t procedure are n - 1 = 20."
+   },
+   {
+    "q": "A researcher wants a margin of error half as big. Roughly how must the sample size change?",
+    "options": [
+     "It can be half as large",
+     "It must double",
+     "Sample size doesn't affect it",
+     "It must be 4 times as large"
+    ],
+    "answer": 3,
+    "explain": "Since ME ~ 1/sqrt(n), halving ME requires 4x the sample."
+   },
+   {
+    "q": "A 95% CI for a mean difference is (-2, 6). What can we conclude about a difference of 0?",
+    "options": [
+     "The study must be redone",
+     "The difference is definitely negative",
+     "0 is a plausible value, so the data don't rule out 'no difference' at the 5% level",
+     "The difference is exactly 0"
+    ],
+    "answer": 2,
+    "explain": "Because 0 lies inside the interval, no difference is consistent with the data."
+   },
+   {
+    "q": "Which is a required condition for trustworthy confidence intervals?",
+    "options": [
+     "The sample mean must equal the parameter",
+     "The population must be exactly normal for any n",
+     "The confidence level must be 95%",
+     "The data come from a random sample (or randomized experiment)"
+    ],
+    "answer": 3,
+    "explain": "Randomization is what justifies generalizing from the sample to the population."
+   },
+   {
+    "q": "The margin of error formula for a proportion is z* x sqrt(p-hat(1 - p-hat)/n). The formula shows the margin of error is largest when p-hat is near:",
+    "options": [
+     "0",
+     "0.5",
+     "1",
+     "0.1"
+    ],
+    "answer": 1,
+    "explain": "P-hat(1 - p-hat) is maximized at p-hat = 0.5, which is why 0.5 is used for conservative sample-size planning."
+   },
+   {
+    "q": "Two studies estimate the same parameter. Study A: n = 100. Study B: n = 400, same confidence level. Whose interval is narrower?",
+    "options": [
+     "They are the same",
+     "Study B",
+     "Study A",
+     "Whichever has the bigger mean"
+    ],
+    "answer": 1,
+    "explain": "Four times the sample means roughly half the margin of error, so B's interval is narrower."
+   },
+   {
+    "q": "What does the confidence level (like 95%) actually describe?",
+    "options": [
+     "The long-run proportion of intervals from this method that capture the parameter",
+     "The percent of the sample in the interval",
+     "The probability the researcher is right",
+     "The accuracy of the sample mean"
+    ],
+    "answer": 0,
+    "explain": "Confidence describes the method's track record over many samples, not this one interval."
+   },
+   {
+    "q": "If a 95% CI for mu is (10, 20), then a two-sided test of H0: mu = 22 at alpha = 0.05 would:",
+    "options": [
+     "need a bigger sample to decide",
+     "accept H0 as proven",
+     "reject H0, because 22 is outside the interval",
+     "fail to reject H0"
+    ],
+    "answer": 2,
+    "explain": "Values outside the 95% CI are rejected by the corresponding two-sided 5% test."
+   }
+  ]
+ },
+ {
+  "title": "Hypothesis Testing Basics",
+  "subject": "Statistics",
+  "module": "stats-hypothesis-testing-basics",
+  "description": "Null and alternative hypotheses, p-values, significance levels, Type I and II errors, and power.",
+  "questions": [
+   {
+    "q": "The null hypothesis H0 usually states that:",
+    "options": [
+     "the effect is large",
+     "the sample is biased",
+     "the researcher's theory is true",
+     "there is no effect or no difference — the status quo"
+    ],
+    "answer": 3,
+    "explain": "H0 is the skeptical position: nothing is going on, and the burden of proof is on the data."
+   },
+   {
+    "q": "The alternative hypothesis Ha states that:",
+    "options": [
+     "there is an effect or difference in the direction being tested",
+     "the results are significant",
+     "the data were collected wrong",
+     "the null is impossible"
+    ],
+    "answer": 0,
+    "explain": "Ha is the claim the test is looking for evidence to support."
+   },
+   {
+    "q": "The p-value of a test is:",
+    "options": [
+     "the probability that H0 is true",
+     "the significance level",
+     "the probability the results are due to the treatment",
+     "the probability of results at least this extreme, computed assuming H0 is true"
+    ],
+    "answer": 3,
+    "explain": "The p-value measures how surprising the data would be if H0 were true — it is not the probability that H0 is true."
+   },
+   {
+    "q": "A very small p-value (like 0.001) means:",
+    "options": [
+     "the effect must be huge",
+     "the test was done wrong",
+     "H0 is certainly false",
+     "the data are strong evidence against H0"
+    ],
+    "answer": 3,
+    "explain": "Tiny p-values say the data would be very unlikely under H0, so we doubt H0 — though the effect could still be small."
+   },
+   {
+    "q": "We reject H0 when the p-value is:",
+    "options": [
+     "less than the significance level alpha",
+     "greater than alpha",
+     "exactly 0.5",
+     "greater than 0.5"
+    ],
+    "answer": 0,
+    "explain": "The rule: p < alpha means the evidence passes the significance bar."
+   },
+   {
+    "q": "The most commonly used significance level is:",
+    "options": [
+     "0.05",
+     "0.5",
+     "0.95",
+     "0.001"
+    ],
+    "answer": 0,
+    "explain": "Alpha = 0.05 is the conventional standard in most fields."
+   },
+   {
+    "q": "When p > alpha, the correct conclusion is:",
+    "options": [
+     "reject Ha as impossible",
+     "accept H0 as proven true",
+     "fail to reject H0 — the evidence is not strong enough",
+     "the study found a real effect"
+    ],
+    "answer": 2,
+    "explain": "We never 'prove' H0; the data just didn't provide enough evidence against it."
+   },
+   {
+    "q": "A Type I error occurs when we:",
+    "options": [
+     "use the wrong test",
+     "reject H0 even though it is actually true",
+     "fail to reject H0 even though it is false",
+     "collect too much data"
+    ],
+    "answer": 1,
+    "explain": "Type I is a false alarm: declaring an effect that isn't really there."
+   },
+   {
+    "q": "A Type II error occurs when we:",
+    "options": [
+     "fail to reject H0 even though it is actually false",
+     "reject a true H0",
+     "use alpha = 0.05",
+     "miscalculate the p-value"
+    ],
+    "answer": 0,
+    "explain": "Type II is a missed detection: a real effect slips past the test."
+   },
+   {
+    "q": "The significance level alpha is the probability of:",
+    "options": [
+     "a Type I error",
+     "the null being true",
+     "getting the exact observed result",
+     "a Type II error"
+    ],
+    "answer": 0,
+    "explain": "By design, if H0 is true we wrongly reject it alpha of the time in the long run."
+   },
+   {
+    "q": "The power of a test is:",
+    "options": [
+     "the p-value times the sample size",
+     "the probability of a Type I error",
+     "1 - alpha",
+     "the probability of correctly rejecting H0 when it is false"
+    ],
+    "answer": 3,
+    "explain": "Power = 1 - P(Type II): the chance the test catches a real effect."
+   },
+   {
+    "q": "In a courtroom trial, the null hypothesis corresponds to:",
+    "options": [
+     "the defendant is innocent",
+     "the evidence is strong",
+     "the jury is unbiased",
+     "the defendant is guilty"
+    ],
+    "answer": 0,
+    "explain": "Like H0, innocence is the default position that evidence must overcome."
+   },
+   {
+    "q": "Increasing the sample size does what to a test's power (for a real effect)?",
+    "options": [
+     "Decreases it",
+     "Increases it",
+     "Makes it equal to alpha",
+     "Leaves it unchanged"
+    ],
+    "answer": 1,
+    "explain": "More data means less noise, so real effects are easier to detect."
+   },
+   {
+    "q": "A result can be statistically significant yet practically unimportant when:",
+    "options": [
+     "alpha is set to 0.05",
+     "the effect is enormous",
+     "the sample is huge, so a trivially small effect produces a tiny p-value",
+     "the p-value is large"
+    ],
+    "answer": 2,
+    "explain": "Significance is about evidence, not size — enormous samples make even meaningless differences 'significant.'"
+   },
+   {
+    "q": "A test gives p = 0.03 with alpha = 0.05. The decision is:",
+    "options": [
+     "fail to reject H0",
+     "reject H0",
+     "accept H0",
+     "redo the test with more data"
+    ],
+    "answer": 1,
+    "explain": "0.03 < 0.05, so the result is statistically significant."
+   },
+   {
+    "q": "A test gives p = 0.20 with alpha = 0.05. The decision is:",
+    "options": [
+     "conclude H0 is proven",
+     "lower alpha to 0.25",
+     "fail to reject H0",
+     "reject H0"
+    ],
+    "answer": 2,
+    "explain": "0.20 > 0.05 — not enough evidence against H0. (And alpha must be chosen before seeing results.)"
+   },
+   {
+    "q": "A two-sided alternative is used when:",
+    "options": [
+     "we care about a difference in either direction",
+     "the sample is large",
+     "we only care about an increase",
+     "the null is two numbers"
+    ],
+    "answer": 0,
+    "explain": "Two-sided Ha: parameter differs from the null value, up or down."
+   },
+   {
+    "q": "Why should alpha be chosen before looking at the data?",
+    "options": [
+     "Because alpha changes the data",
+     "Because p-values depend on alpha",
+     "To avoid rigging the standard after seeing the p-value (p-hacking)",
+     "It doesn't matter when it's chosen"
+    ],
+    "answer": 2,
+    "explain": "Choosing alpha afterward lets a researcher always claim significance, which destroys the method's error control."
+   },
+   {
+    "q": "The main question a significance test answers is:",
+    "options": [
+     "was the sample random?",
+     "could an effect this large plausibly be due to chance alone?",
+     "is the effect big enough to matter?",
+     "is the researcher honest?"
+    ],
+    "answer": 1,
+    "explain": "Tests weigh the data against chance; importance and design quality are separate judgments."
+   },
+   {
+    "q": "If H0 is rejected in favor of Ha: mu > 50, the conclusion is that:",
+    "options": [
+     "mu is less than 50",
+     "the data support the claim that mu is greater than 50",
+     "mu is proven to be exactly 50",
+     "the test had a Type I error for sure"
+    ],
+    "answer": 1,
+    "explain": "Rejecting H0 means the evidence supports the alternative claim — in context and with the direction of Ha."
+   }
+  ]
+ },
+ {
+  "title": "Tests for Means & Proportions",
+  "subject": "Statistics",
+  "module": "stats-tests-means-proportions",
+  "description": "Z and t test statistics, paired vs two-sample designs, degrees of freedom, and reading test output.",
+  "questions": [
+   {
+    "q": "A test statistic measures:",
+    "options": [
+     "how many standard errors the estimate is from the null value",
+     "the practical importance of the effect",
+     "the probability the null is true",
+     "the size of the sample"
+    ],
+    "answer": 0,
+    "explain": "Test statistic = (estimate - null value) / standard error. Bigger means less compatible with H0."
+   },
+   {
+    "q": "A survey of n = 100 gives p-hat = 0.55. Testing H0: p = 0.5, the standard error under H0 is sqrt(0.5 x 0.5 / 100) = 0.05. The z statistic is:",
+    "options": [
+     "0.05",
+     "1.0",
+     "5.0",
+     "0.55"
+    ],
+    "answer": 1,
+    "explain": "z = (0.55 - 0.50)/0.05 = 1.0 — only one standard error above the null."
+   },
+   {
+    "q": "For a test about a mean when sigma is unknown, we use the sample SD s and the ___ distribution.",
+    "options": [
+     "chi-square",
+     "normal (z) in all cases",
+     "t",
+     "binomial"
+    ],
+    "answer": 2,
+    "explain": "Estimating sigma with s adds uncertainty, handled by the t distribution."
+   },
+   {
+    "q": "A paired t procedure is appropriate when:",
+    "options": [
+     "the data are categorical",
+     "each subject is measured twice (or subjects are matched), and we analyze the differences",
+     "two completely independent groups are compared",
+     "the sample size is over 1000"
+    ],
+    "answer": 1,
+    "explain": "Paired designs turn two measurements into one difference per pair, removing subject-to-subject noise."
+   },
+   {
+    "q": "To compare the mean test scores of two independent classes, use:",
+    "options": [
+     "a two-sample t test",
+     "a one-proportion z test",
+     "a paired t test",
+     "a chi-square test"
+    ],
+    "answer": 0,
+    "explain": "Independent groups with a quantitative response call for a two-sample t procedure."
+   },
+   {
+    "q": "A one-sample t test with n = 16 has how many degrees of freedom?",
+    "options": [
+     "17",
+     "15",
+     "8",
+     "16"
+    ],
+    "answer": 1,
+    "explain": "df = n - 1 = 15."
+   },
+   {
+    "q": "A one-sided test gives z = 2.5 (p is about 0.006). At alpha = 0.05 we:",
+    "options": [
+     "accept H0",
+     "need the two-sided p-value instead",
+     "fail to reject H0",
+     "reject H0"
+    ],
+    "answer": 3,
+    "explain": "0.006 < 0.05, so the result is significant."
+   },
+   {
+    "q": "A 95% confidence interval for mu is (98, 106). A two-sided test of H0: mu = 100 at alpha = 0.05 would:",
+    "options": [
+     "be invalid",
+     "reject H0",
+     "accept the alternative mu = 106",
+     "fail to reject H0, since 100 is inside the interval"
+    ],
+    "answer": 3,
+    "explain": "Null values inside the 95% CI are not rejected by the 5% two-sided test."
+   },
+   {
+    "q": "In a two-proportion z test, why do we pool the two sample proportions to compute the standard error?",
+    "options": [
+     "To make the samples independent",
+     "Because H0 says the population proportions are equal, so we estimate one common p",
+     "Pooling is required for all tests",
+     "Pooling always gives bigger samples"
+    ],
+    "answer": 1,
+    "explain": "Under H0: p1 = p2, so the best estimate of that common value combines both samples."
+   },
+   {
+    "q": "Which is an example of a matched pairs design?",
+    "options": [
+     "Tossing two coins",
+     "Surveying men and women independently",
+     "Comparing two separate hospitals",
+     "Measuring blood pressure before and after treatment in the same patients"
+    ],
+    "answer": 3,
+    "explain": "Same patients measured twice = pairs; the analysis uses each patient's change."
+   },
+   {
+    "q": "If the sample standard deviation s gets larger (same n, same mean), the t statistic gets:",
+    "options": [
+     "equal to the p-value",
+     "larger",
+     "smaller in absolute value — the data are noisier",
+     "unchanged"
+    ],
+    "answer": 2,
+    "explain": "T = (x-bar - mu0)/(s/sqrt(n)): bigger s means a bigger denominator and a smaller t."
+   },
+   {
+    "q": "For a test of H0: p = 0.5 vs Ha: p > 0.5, the p-value is the area:",
+    "options": [
+     "above the observed z statistic",
+     "in both tails",
+     "below the observed z statistic",
+     "between -z and z"
+    ],
+    "answer": 0,
+    "explain": "A 'greater than' alternative puts all the extremeness in the upper tail."
+   },
+   {
+    "q": "A two-proportion z test is used to:",
+    "options": [
+     "compare proportions from two independent groups",
+     "analyze paired differences",
+     "compare two means",
+     "test one mean against a value"
+    ],
+    "answer": 0,
+    "explain": "Two independent samples, categorical outcome: compare the two proportions."
+   },
+   {
+    "q": "Testing H0: mu = 100 with n = 64, x-bar = 102, s = 16. The t statistic is:",
+    "options": [
+     "0.5",
+     "8.0",
+     "2.0",
+     "1.0"
+    ],
+    "answer": 3,
+    "explain": "SE = 16/sqrt(64) = 2, so t = (102 - 100)/2 = 1.0."
+   },
+   {
+    "q": "For tests about a mean, a z procedure is appropriate instead of t only when:",
+    "options": [
+     "the data are skewed",
+     "we want a one-sided test",
+     "the sample is small",
+     "the population standard deviation sigma is actually known"
+    ],
+    "answer": 3,
+    "explain": "In practice sigma is almost never known, which is why t procedures dominate."
+   },
+   {
+    "q": "T procedures are called 'robust' because:",
+    "options": [
+     "they never make errors",
+     "they work with categorical data",
+     "they don't need random samples",
+     "they still work reasonably well under mild departures from normality, especially with moderate n"
+    ],
+    "answer": 3,
+    "explain": "Robustness means the error rates stay close to advertised even when assumptions are mildly violated."
+   },
+   {
+    "q": "How do outliers affect a one-sample t test?",
+    "options": [
+     "They have no effect at all",
+     "They always increase power",
+     "They turn it into a z test",
+     "They can badly distort the mean and s, so results can mislead"
+    ],
+    "answer": 3,
+    "explain": "Means and SDs are not resistant — one extreme value can swing a t test, which is why plots matter."
+   },
+   {
+    "q": "Software reports 't = 3.2, p = 0.002' for H0: mu = 0 vs Ha: mu != 0. The right reading is:",
+    "options": [
+     "mu is 3.2",
+     "the effect is 3.2 units",
+     "there's a 0.2% chance H0 is true",
+     "strong evidence that mu differs from 0"
+    ],
+    "answer": 3,
+    "explain": "T = 3.2 means the estimate is 3.2 SEs from 0, and p = 0.002 is strong evidence against H0 — not a probability that H0 is true."
+   },
+   {
+    "q": "A researcher compares success rates of a new drug vs placebo in two separate random groups. The right procedure is:",
+    "options": [
+     "one-sample t test",
+     "chi-square goodness of fit",
+     "two-proportion z test",
+     "paired t test"
+    ],
+    "answer": 2,
+    "explain": "Two independent groups and a yes/no outcome: compare two proportions."
+   },
+   {
+    "q": "As the degrees of freedom grow, the t distribution:",
+    "options": [
+     "becomes more skewed",
+     "turns into a chi-square",
+     "gets wider tails forever",
+     "approaches the standard normal distribution"
+    ],
+    "answer": 3,
+    "explain": "With lots of data, s estimates sigma well, so t behaves like z."
+   }
+  ]
+ },
+ {
+  "title": "Chi-Square & ANOVA",
+  "subject": "Statistics",
+  "module": "stats-chi-square-anova",
+  "description": "Goodness of fit, tests of independence, expected counts, and comparing three or more means with ANOVA.",
+  "questions": [
+   {
+    "q": "Chi-square procedures are used for:",
+    "options": [
+     "categorical data recorded as counts",
+     "comparing two means",
+     "measuring correlation",
+     "continuous measurements only"
+    ],
+    "answer": 0,
+    "explain": "Chi-square tests work with counts in categories, not with means of quantitative variables."
+   },
+   {
+    "q": "A chi-square goodness-of-fit test is used when:",
+    "options": [
+     "two variables are cross-tabulated",
+     "data are paired",
+     "one categorical variable is compared against a hypothesized distribution",
+     "three means are compared"
+    ],
+    "answer": 2,
+    "explain": "Goodness of fit asks whether one variable's counts match expected proportions."
+   },
+   {
+    "q": "A chi-square test of independence is used when:",
+    "options": [
+     "the same subjects are measured twice",
+     "two categorical variables are recorded for the same individuals",
+     "a proportion is compared to 0.5",
+     "one mean is tested"
+    ],
+    "answer": 1,
+    "explain": "Independence tests ask whether two variables in a two-way table are associated."
+   },
+   {
+    "q": "The expected count in a cell of a two-way table (under independence) is:",
+    "options": [
+     "always 5",
+     "row total / number of columns",
+     "the observed count",
+     "(row total x column total) / table total"
+    ],
+    "answer": 3,
+    "explain": "Expected counts spread each row total across columns in proportion to the column totals."
+   },
+   {
+    "q": "A common condition for chi-square tests is that expected counts should be:",
+    "options": [
+     "less than 5",
+     "at least about 5 in each cell",
+     "exactly equal",
+     "at least 100"
+    ],
+    "answer": 1,
+    "explain": "Small expected counts make the chi-square approximation unreliable; roughly 5+ is the standard guideline."
+   },
+   {
+    "q": "The chi-square statistic is computed by summing, over all cells:",
+    "options": [
+     "observed - expected",
+     "(observed - expected) / total",
+     "observed / expected",
+     "(observed - expected)^2 / expected"
+    ],
+    "answer": 3,
+    "explain": "Each cell contributes its squared mismatch, scaled by what was expected."
+   },
+   {
+    "q": "A LARGE chi-square statistic means:",
+    "options": [
+     "the test is invalid",
+     "the variables are independent",
+     "the sample is too small",
+     "observed counts differ a lot from what H0 predicts — evidence against H0"
+    ],
+    "answer": 3,
+    "explain": "Big mismatches between observed and expected counts pile up into a big statistic and a small p-value."
+   },
+   {
+    "q": "A goodness-of-fit test on a variable with 5 categories has how many degrees of freedom?",
+    "options": [
+     "5",
+     "10",
+     "25",
+     "4"
+    ],
+    "answer": 3,
+    "explain": "df = categories - 1 = 5 - 1 = 4."
+   },
+   {
+    "q": "A chi-square test of independence on a 2 x 3 table has how many degrees of freedom?",
+    "options": [
+     "2",
+     "6",
+     "3",
+     "5"
+    ],
+    "answer": 0,
+    "explain": "df = (rows - 1)(cols - 1) = (2-1)(3-1) = 2."
+   },
+   {
+    "q": "Chi-square tests must be run on:",
+    "options": [
+     "z-scores",
+     "percentages only",
+     "counts, not percentages or proportions alone",
+     "means"
+    ],
+    "answer": 2,
+    "explain": "The statistic needs the actual counts — 60% of 10 and 60% of 10,000 carry very different evidence."
+   },
+   {
+    "q": "A researcher rolls a die 120 times to check whether it's fair. The right test is:",
+    "options": [
+     "correlation",
+     "one-proportion z test",
+     "two-sample t test",
+     "chi-square goodness of fit"
+    ],
+    "answer": 3,
+    "explain": "One categorical variable (face) vs a hypothesized distribution (1/6 each) = goodness of fit."
+   },
+   {
+    "q": "A significant chi-square test of independence between two variables shows:",
+    "options": [
+     "the table was too big",
+     "the variables are independent",
+     "one variable causes the other",
+     "the variables are associated — but not that one causes the other"
+    ],
+    "answer": 3,
+    "explain": "Association from observational counts never by itself proves causation."
+   },
+   {
+    "q": "The purpose of ANOVA is to:",
+    "options": [
+     "compare two proportions",
+     "compare the means of three or more groups",
+     "test one categorical variable",
+     "measure a linear relationship"
+    ],
+    "answer": 1,
+    "explain": "ANOVA (analysis of variance) tests whether several group means are all equal."
+   },
+   {
+    "q": "The null hypothesis in one-way ANOVA states that:",
+    "options": [
+     "at least one mean is different",
+     "all group variances are zero",
+     "all group population means are equal",
+     "the groups are independent"
+    ],
+    "answer": 2,
+    "explain": "H0: mu1 = mu2 = ... = muk. The alternative is that at least one differs."
+   },
+   {
+    "q": "The ANOVA F statistic is a ratio of:",
+    "options": [
+     "variation between group means to variation within groups",
+     "sample size to number of groups",
+     "the largest mean to the smallest mean",
+     "variance to standard deviation"
+    ],
+    "answer": 0,
+    "explain": "If group means differ much more than individuals vary within groups, F is large."
+   },
+   {
+    "q": "A large F statistic in ANOVA leads to:",
+    "options": [
+     "concluding all means differ pairwise",
+     "rejecting H0 — evidence that not all means are equal",
+     "accepting H0",
+     "a larger p-value"
+    ],
+    "answer": 1,
+    "explain": "Large F = between-group differences dwarf within-group noise, giving a small p-value."
+   },
+   {
+    "q": "If ANOVA rejects H0, we know that:",
+    "options": [
+     "all variances are equal",
+     "the largest group caused the effect",
+     "every pair of means differs",
+     "at least one group mean differs from the others (but not which ones)"
+    ],
+    "answer": 3,
+    "explain": "Follow-up comparisons are needed to find which groups differ."
+   },
+   {
+    "q": "Why not just run a t test on every pair of groups instead of ANOVA?",
+    "options": [
+     "Many tests inflate the overall Type I error rate",
+     "ANOVA is always more powerful for pairs",
+     "Pairs share no data",
+     "T tests can't compare means"
+    ],
+    "answer": 0,
+    "explain": "Each extra test adds another chance of a false alarm; ANOVA controls the overall rate first."
+   },
+   {
+    "q": "Chi-square distributions have which shape property?",
+    "options": [
+     "They take negative values",
+     "They are symmetric around 0",
+     "They are right-skewed and never negative",
+     "They are normal for small samples"
+    ],
+    "answer": 2,
+    "explain": "Chi-square statistics are sums of squared terms, so they're >= 0 with a right-skewed shape."
+   },
+   {
+    "q": "Within-group variation in ANOVA represents:",
+    "options": [
+     "measurement bias",
+     "the effect of the treatment",
+     "the natural noise among individuals in the same group",
+     "differences between group means"
+    ],
+    "answer": 2,
+    "explain": "Within-group spread estimates pure noise; between-group spread is compared against it."
+   }
+  ]
+ },
+ {
+  "title": "Correlation & Regression",
+  "subject": "Statistics",
+  "module": "stats-correlation-regression",
+  "description": "Scatterplots, the correlation coefficient, least-squares lines, residuals, R-squared, and why correlation is not causation.",
+  "questions": [
+   {
+    "q": "A scatterplot displays:",
+    "options": [
+     "the relationship between two quantitative variables",
+     "the distribution of one variable",
+     "counts in a two-way table",
+     "one categorical variable"
+    ],
+    "answer": 0,
+    "explain": "Each point is one individual plotted by its two quantitative values."
+   },
+   {
+    "q": "The correlation coefficient r always lies between:",
+    "options": [
+     "-1 and 1",
+     "0 and 100",
+     "0 and 1",
+     "-100 and 100"
+    ],
+    "answer": 0,
+    "explain": "R = -1 is perfect negative linear association; +1 is perfect positive; 0 is no linear association."
+   },
+   {
+    "q": "An r of 0.9 indicates:",
+    "options": [
+     "a weak positive relationship",
+     "90% causation",
+     "a strong negative relationship",
+     "a strong positive linear relationship"
+    ],
+    "answer": 3,
+    "explain": "Close to +1 means points hug a line with positive slope. It says nothing about causation."
+   },
+   {
+    "q": "An r of -0.8 indicates:",
+    "options": [
+     "a strong positive relationship",
+     "a weak negative relationship",
+     "no relationship",
+     "a strong negative linear relationship"
+    ],
+    "answer": 3,
+    "explain": "-0.8 is close to -1: as one variable rises, the other tends to fall, fairly tightly."
+   },
+   {
+    "q": "Correlation measures the strength of what kind of relationship?",
+    "options": [
+     "Any relationship",
+     "Linear (straight-line) only",
+     "Causal relationships",
+     "Curved relationships best"
+    ],
+    "answer": 1,
+    "explain": "A strong U-shaped relationship can have r near 0 because r only tracks straight-line patterns."
+   },
+   {
+    "q": "Correlation is unusual among statistics because it:",
+    "options": [
+     "has no units",
+     "is measured in the units of y",
+     "is always a percent",
+     "requires equal sample sizes"
+    ],
+    "answer": 0,
+    "explain": "R is a pure number — changing units (inches to cm) leaves it unchanged."
+   },
+   {
+    "q": "If we swap which variable is x and which is y, the correlation:",
+    "options": [
+     "changes sign",
+     "becomes its reciprocal",
+     "stays exactly the same",
+     "cannot be computed"
+    ],
+    "answer": 2,
+    "explain": "Correlation treats the two variables symmetrically — unlike regression, which does care."
+   },
+   {
+    "q": "Ice cream sales and drowning deaths are positively correlated. The best explanation is:",
+    "options": [
+     "the correlation must be negative",
+     "ice cream causes drowning",
+     "a lurking variable — hot summer weather raises both",
+     "drowning causes ice cream sales"
+    ],
+    "answer": 2,
+    "explain": "Classic confounding: summer heat drives both, creating an association without causation."
+   },
+   {
+    "q": "The least-squares regression line is the line that:",
+    "options": [
+     "minimizes the sum of the squared residuals",
+     "minimizes the correlation",
+     "has slope equal to r",
+     "passes through every data point"
+    ],
+    "answer": 0,
+    "explain": "Least squares makes the squared vertical misses as small as possible overall."
+   },
+   {
+    "q": "A residual is:",
+    "options": [
+     "observed y minus predicted y",
+     "predicted y minus observed y, always positive",
+     "the slope of the line",
+     "the distance from the mean of x"
+    ],
+    "answer": 0,
+    "explain": "Residual = y - y-hat: how far the actual value sits above (positive) or below (negative) the prediction."
+   },
+   {
+    "q": "In the line y-hat = 20 + 3x, the slope 3 means:",
+    "options": [
+     "predicted y increases by 3 for each 1-unit increase in x",
+     "y increases by 20 when x increases by 3",
+     "the correlation is 3",
+     "x increases by 3 when y increases by 1"
+    ],
+    "answer": 0,
+    "explain": "Slope is the predicted change in y per unit of x, in y-units per x-unit."
+   },
+   {
+    "q": "In the line y-hat = 20 + 3x, the intercept 20 is:",
+    "options": [
+     "the predicted y when x = 0 (meaningful only if x = 0 makes sense)",
+     "the correlation",
+     "the residual at x = 0",
+     "the mean of y"
+    ],
+    "answer": 0,
+    "explain": "The intercept anchors the line at x = 0, but it's often just a mathematical starting point outside the data."
+   },
+   {
+    "q": "If r = 0.8, then R-squared is 0.64, meaning:",
+    "options": [
+     "64% of the variation in y is explained by the regression on x",
+     "64% of x is explained by y",
+     "64% of points lie on the line",
+     "the slope is 0.64"
+    ],
+    "answer": 0,
+    "explain": "R-squared is the fraction of y's variability accounted for by the linear model."
+   },
+   {
+    "q": "Extrapolation is risky because:",
+    "options": [
+     "residuals get smaller",
+     "it changes the correlation",
+     "predicting outside the range of the data assumes a pattern continues where we have no evidence",
+     "the line can't be extended"
+    ],
+    "answer": 2,
+    "explain": "Relationships often bend or break beyond the observed range — predictions there are unreliable."
+   },
+   {
+    "q": "A single outlier can do what to the correlation?",
+    "options": [
+     "Nothing — r ignores outliers",
+     "Only affect the intercept",
+     "Change it a lot — r is not resistant",
+     "Always push it to 1"
+    ],
+    "answer": 2,
+    "explain": "Like the mean and SD it's built from, r can be dragged by one extreme point."
+   },
+   {
+    "q": "A positive association means that:",
+    "options": [
+     "all points lie above the mean",
+     "the slope is 1",
+     "above-average x values tend to pair with above-average y values",
+     "x causes y to increase"
+    ],
+    "answer": 2,
+    "explain": "Association describes the pairing pattern in the data, nothing more."
+   },
+   {
+    "q": "The least-squares line always passes through which point?",
+    "options": [
+     "(x-bar, y-bar) — the means point",
+     "The origin (0, 0)",
+     "The median point",
+     "The point with the largest x"
+    ],
+    "answer": 0,
+    "explain": "The line is anchored through the center of the data, (x-bar, y-bar)."
+   },
+   {
+    "q": "If r = 0, we can conclude:",
+    "options": [
+     "x causes nothing ever",
+     "the variables are completely unrelated in every way",
+     "the regression slope is 1",
+     "there is no LINEAR relationship (a curved one may still exist)"
+    ],
+    "answer": 3,
+    "explain": "Zero correlation rules out straight-line association only; curves can hide underneath."
+   },
+   {
+    "q": "Using y-hat = 10 + 2x, the predicted y when x = 5 is:",
+    "options": [
+     "17",
+     "20",
+     "60",
+     "15"
+    ],
+    "answer": 1,
+    "explain": "Y-hat = 10 + 2(5) = 20."
+   },
+   {
+    "q": "To claim that x CAUSES y from study data, the strongest evidence comes from:",
+    "options": [
+     "a very large correlation",
+     "a scatterplot that looks straight",
+     "a well-designed randomized experiment",
+     "an observational study with r near 1"
+    ],
+    "answer": 2,
+    "explain": "Only random assignment can rule out lurking variables; no correlation, however strong, does it alone."
+   }
+  ]
  }
 ]
