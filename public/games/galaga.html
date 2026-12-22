@@ -56,6 +56,8 @@
   #pauseveil.on { display: flex; }
   #phasebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; }
   #phasemsg { color: #a7b0d8; font-size: .9rem; }
+  #firebtn { flex: 1 1 auto; max-width: 320px; padding: 14px 10px; font-size: 1.05rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #ff5c5c, #ff9f1a); border: none; border-radius: 14px; cursor: pointer; text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #firebtn.on { filter: brightness(1.3); transform: scale(.97); }
   .stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; margin: 18px 0; }
   .stat { background: #232a55; border-radius: 14px; padding: 14px 8px; text-align: center; }
   .stat .v { font-size: 1.5rem; font-weight: 800; }
@@ -90,7 +92,7 @@
   <div class="card" id="screen-start">
     <h1>🚀 Star <span class="accent">Defender</span></h1>
     <div class="howto">📖 Each <b>question</b> sends down a wave of <b>4 enemy ships</b> — every ship carries an answer on its plate.<br>
-    🎯 <b>Move</b> with your mouse, finger, or <b>← → ↑ ↓ / A D W S</b> keys. <b>Hold SPACE</b> (or <b>press-and-hold</b> on the field) to fire — no auto-fire, your trigger finger does the work. Line up under the ship with the <b>correct</b> answer and blast it!<br>
+    🎯 <b>Move</b> with your mouse, your finger (drag on the field), or <b>← → ↑ ↓ / A D W S</b> keys. <b>Fire</b> by holding <b>SPACE</b> or the big <b>🔥 FIRE</b> button — moving never fires, so you can line up under the right ship first. No auto-fire, your trigger finger does the work.<br>
     💥 Correct kill = <b>+100</b> plus a streak bonus. Blast the <b>wrong</b> ship and it still explodes — but it costs you a ❤️ <b>life</b> (you have <b>3</b>).<br>
     🔴 Enemy bolts cost a life too — dodge them! If a ship reaches your line it loops back to the top, faster.<br>
     🌊 Survive all <b>10 waves</b>. Every wave flies faster and shoots back harder.</div>
@@ -121,7 +123,8 @@
       <div id="pauseveil">⏸ Paused<br><span style="font-size:.9rem;font-weight:600;color:#a7b0d8">Tap or press P to resume</span></div>
     </div>
     <div id="phasebar">
-      <span id="phasemsg">Hold SPACE or press-and-hold to fire — blast the correct ship!</span>
+      <span id="phasemsg">Drag to move — hold 🔥 FIRE or SPACE to shoot!</span>
+      <button id="firebtn" type="button">🔥 HOLD TO FIRE</button>
       <button class="btn small" id="pausebtn" onclick="togglePause()">⏸ Pause</button>
     </div>
   </div>
@@ -170,7 +173,7 @@ let ebolts = [];    // {el, x, y}
 let particles = [];
 let formT = 0;      // formation strafe clock
 let fireTimer = 0;
-let firingPointer = false; // press-and-hold on the field = trigger held
+let firingButton = false; // FIRE button held = trigger held (field touch is move-only)
 let descendSpeed = 12;
 let rafId = 0, lastT = 0;
 
@@ -244,7 +247,7 @@ function nextWave(){
   spawnEnemies(opts);
   phase = 'wave';
   fireTimer = 0.25;
-  $('phasemsg').textContent = 'Hold SPACE or press-and-hold to fire — blast the correct ship!';
+  $('phasemsg').textContent = 'Drag to move — hold 🔥 FIRE or SPACE to blast the correct ship!';
   updateHud();
 }
 
@@ -312,24 +315,40 @@ function drawShip(){
   el.classList.toggle('blink', performance.now() < player.invulnUntil && phase === 'wave');
 }
 
-// ---- pointer movement ----
+// ---- pointer movement (move ONLY — touching/dragging the field never fires;
+// firing lives on the FIRE button / SPACE so mobile players can aim first) ----
 (function(){
   const pa = $('playarea');
+  let dragOff = null; // touch: keep the ship offset from the fingertip so it stays visible
   function paPos(e){
     const r = pa.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
   pa.addEventListener('pointerdown', (e) => {
     if (paused) { togglePause(false); return; }
-    firingPointer = true;
-    const p = paPos(e); player.tx = p.x; player.ty = p.y;
+    const p = paPos(e);
+    if (e.pointerType === 'touch') dragOff = { dx: player.tx - p.x, dy: player.ty - p.y };
+    else dragOff = null;
+    player.tx = p.x + (dragOff ? dragOff.dx : 0);
+    player.ty = p.y + (dragOff ? dragOff.dy : 0);
   });
   pa.addEventListener('pointermove', (e) => {
     if (paused) return;
-    const p = paPos(e); player.tx = p.x; player.ty = p.y;
+    const p = paPos(e);
+    player.tx = p.x + (dragOff ? dragOff.dx : 0);
+    player.ty = p.y + (dragOff ? dragOff.dy : 0);
   });
-  window.addEventListener('pointerup', () => { firingPointer = false; });
-  window.addEventListener('pointercancel', () => { firingPointer = false; });
+  window.addEventListener('pointerup', () => { dragOff = null; });
+  window.addEventListener('pointercancel', () => { dragOff = null; });
+
+  // ---- FIRE button: hold to shoot (works with a second finger while dragging) ----
+  const fb = $('firebtn');
+  fb.addEventListener('pointerdown', (e) => { e.preventDefault(); firingButton = true; fb.classList.add('on'); });
+  const fbOff = () => { firingButton = false; fb.classList.remove('on'); };
+  window.addEventListener('pointerup', fbOff);
+  window.addEventListener('pointercancel', fbOff);
+  fb.addEventListener('pointerleave', fbOff);
+  fb.addEventListener('contextmenu', (e) => e.preventDefault());
 })();
 
 // ---- keyboard movement + pause ----
@@ -406,9 +425,9 @@ function stepGame(dt){
     }
   }
 
-  // Manual fire (Chris: no auto-shoot) — hold Space / J, or press-and-hold
-  // on the field. Fire rate is unchanged; it's just gated on the trigger.
-  const firing = keys[' '] || keys['j'] || firingPointer;
+  // Manual fire (Chris: no auto-shoot) — hold Space / J, or hold the
+  // FIRE button. Touching/dragging the field only moves the ship.
+  const firing = keys[' '] || keys['j'] || firingButton;
   fireTimer -= dt;
   if (firing && fireTimer <= 0) {
     fireTimer = fireInterval();
