@@ -606,6 +606,58 @@ app.post('/api/generate', authed, ah(async (req, res) => {
   res.json({ ok: true, id: r.id, message: `Built ${questions.length} questions from ${pairs.length} terms — your module is live!` });
 }));
 
+// ---------- study plans ----------
+// Plan setup + per-step progress, stored per (user, subject) in plan_progress
+// (same server-side pattern as scores/XP). The plan template itself lives in
+// public/plans.js; the server only persists setup + done step keys, and tells
+// the client whether the viewer is Pro (owner comp included via userIsPro).
+function planShape(row, isPro) {
+  if (!row) return { plan: null, isPro: !!isPro };
+  let done = [];
+  try { done = JSON.parse(row.done_json || '[]'); } catch (e) { done = []; }
+  return {
+    isPro: !!isPro,
+    plan: {
+      subject: row.subject, testDate: row.test_date || null,
+      hoursPerDay: row.hours_per_day || null, startDate: row.start_date || null,
+      done,
+    },
+  };
+}
+app.get('/api/plans/:subject', authed, ah(async (req, res) => {
+  const u = await db.getUserById(req.session.userId);
+  if (!u) return res.status(401).json({ error: 'Sign in required.' });
+  res.json(planShape(await db.getPlan(u.id, req.params.subject), userIsPro(u)));
+}));
+app.put('/api/plans/:subject', authed, ah(async (req, res) => {
+  const u = await db.getUserById(req.session.userId);
+  if (!u) return res.status(401).json({ error: 'Sign in required.' });
+  const { testDate, hoursPerDay, startDate } = req.body || {};
+  if (testDate && !/^\d{4}-\d{2}-\d{2}$/.test(testDate))
+    return res.status(400).json({ error: 'Test date must be YYYY-MM-DD.' });
+  const hrs = [2, 4, 6].includes(+hoursPerDay) ? +hoursPerDay : null;
+  if (hoursPerDay !== undefined && hoursPerDay !== null && !hrs)
+    return res.status(400).json({ error: 'Hours per day must be 2, 4, or 6.' });
+  if (startDate && !/^\d{4}-\d{2}-\d{2}$/.test(startDate))
+    return res.status(400).json({ error: 'Start date must be YYYY-MM-DD.' });
+  const row = await db.savePlan(u.id, req.params.subject, { testDate, hoursPerDay: hrs, startDate });
+  res.json(planShape(row, userIsPro(u)));
+}));
+app.post('/api/plans/:subject/steps', authed, ah(async (req, res) => {
+  const u = await db.getUserById(req.session.userId);
+  if (!u) return res.status(401).json({ error: 'Sign in required.' });
+  const { stepKey, done } = req.body || {};
+  if (!stepKey || typeof stepKey !== 'string' || stepKey.length > 80)
+    return res.status(400).json({ error: 'A step key is required.' });
+  const row = await db.getPlan(u.id, req.params.subject);
+  let keys = [];
+  try { keys = row ? JSON.parse(row.done_json || '[]') : []; } catch (e) { keys = []; }
+  keys = keys.filter((k) => k !== stepKey);
+  if (done) keys.push(stepKey);
+  const saved = await db.setPlanDone(u.id, req.params.subject, keys);
+  res.json(planShape(saved, userIsPro(u)));
+}));
+
 // ---------- games registry ----------
 app.get('/api/games', (req, res) => {
   res.json([

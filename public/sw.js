@@ -3,7 +3,7 @@
 // deploys), and /api/ requests are NEVER intercepted — returning cached HTML
 // for a failed API call broke auth/me parsing and made users look signed out.
 const CACHE = 'studyarcade-v2';
-const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/manifest.json', '/icon.svg',
+const SHELL = ['/', '/index.html', '/styles.css', '/plans.js', '/app.js', '/manifest.json', '/icon.svg',
                '/games/quiz.html', '/games/asteroid.html', '/games/match.html'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

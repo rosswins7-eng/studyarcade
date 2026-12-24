@@ -582,15 +582,19 @@
   "Biology: Cells & Molecular Biology",
   "Biology: Genetics, Evolution & Ecology",
   "Biology: Body Systems & Physiology",
+  "Biology: Diversity of Life, Development & Behavior",
   "General Chemistry: Atoms, Bonding & the Periodic Table",
   "General Chemistry: Stoichiometry, Solutions & Acids",
+  "General Chemistry: Gases, Kinetics, Equilibrium & Thermodynamics",
   "Organic Chemistry: Structure & Nomenclature",
   "Organic Chemistry: Reactions & Mechanisms",
+  "Organic Chemistry: Spectroscopy, Stereochemistry & Lab Techniques",
   "Perceptual Ability: Keyholes & Views",
   "Perceptual Ability: Angles, Cubes & Paper Folding",
   "Reading Comprehension: Science Passages I",
   "Reading Comprehension: Science Passages II",
-  "Quantitative Reasoning: Algebra, Trig & Probability"
+  "Quantitative Reasoning: Algebra, Trig & Probability",
+  "Quantitative Reasoning: Geometry, Conversions & Word Problems"
  ],
  "Statistics": [
   "Data & Variables",

@@ -105,6 +105,7 @@ async function route(){
     else if (page === 'subjects') { showView('subjects'); await renderSubjects(q.game); }
     else if (page === 'k12') { showView('k12'); await renderK12(arg, q.game); }
     else if (page === 'subject' && arg) { showView('subject'); await renderSubject(decodeURIComponent(arg), q.game); }
+    else if (page === 'plan' && arg) { showView('plan'); await renderPlan(decodeURIComponent(arg)); }
     else if (page === 'module' && arg) { showView('module'); await renderModule(arg, q.game); }
     else if (page === 'community') { showView('community'); await renderCommunity(); }
     else if (page === 'ranks') { showView('ranks'); await renderRanks(); }
@@ -253,6 +254,13 @@ async function renderSubject(subject, gameFilter){
       <p class="muted"><a href="#/subjects">← Subjects</a></p>
       <h2 class="section-title" style="margin-top:8px">${iconFor(subject)} ${esc(subject)}</h2>
       <p class="muted" style="margin-bottom:16px">${mods.length} module${mods.length === 1 ? '' : 's'} · tick the ones you want, then pick a game.</p>
+      ${(window.STUDY_PLANS && window.STUDY_PLANS[subject]) ? `
+      <div class="card plan-banner">
+        <div class="icon">📅</div>
+        <h3>${esc(window.STUDY_PLANS[subject].testName)} Study Plan</h3>
+        <p>${esc(window.STUDY_PLANS[subject].tagline)} Set your test date and daily hours — get a week-by-week plan of modules, games, and videos. First 2 modules free; the full plan is Pro.</p>
+        <a class="btn" href="#/plan/${encodeURIComponent(subject)}">📅 Build my study plan</a>
+      </div>` : ''}
       <div id="modlist">${mods.map(m => `
         <div class="mod">
           <input type="checkbox" checked data-id="${m.id}" onchange="toggleMod(${m.id}, this.checked)">
@@ -286,6 +294,189 @@ async function playSelected(gameId){
     // Other errors: let the game page surface them as before.
   }
   location.href = `/games/${gameId}.html?sets=` + selModules.join(',');
+}
+
+// ---------- study plan ----------
+// Plan templates + generator live in plans.js (window.STUDY_PLANS /
+// window.generateStudyPlan). Setup + step progress persist server-side for
+// signed-in users (/api/plans/...), localStorage for guests. Pro gating:
+// steps for the first 2 plan modules are free; everything after locks
+// (module, game AND video links) behind Pro with the standard upsell.
+let PLAN = null; // { subject, def, cfg, gen, done:Set, isPro, modIds:{} }
+const planLocalKey = (s, part) => 'sc_plan_' + part + '_' + s;
+function localISODate(d){ const p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+
+async function renderPlan(subject){
+  const v = $('view-plan');
+  const def = window.STUDY_PLANS && window.STUDY_PLANS[subject];
+  if (!def || !window.generateStudyPlan) {
+    v.innerHTML = `<p class="muted">No study plan for this subject yet. <a href="#/subjects">Back to subjects</a></p>`;
+    return;
+  }
+  v.innerHTML = `<p class="muted">Loading your plan…</p>`;
+  let modIds = {};
+  try {
+    const data = await api('GET', '/api/subjects/' + encodeURIComponent(subject));
+    data.modules.forEach((m) => { modIds[m.module] = m.id; });
+  } catch(e){ /* links fall back to the subject page */ }
+  let cfg = null, done = new Set(), isPro = !!(ME && ME.is_pro);
+  if (ME) {
+    try {
+      const r = await api('GET', '/api/plans/' + encodeURIComponent(subject));
+      isPro = !!r.isPro;
+      if (r.plan && r.plan.testDate) {
+        cfg = { testDate: r.plan.testDate, hoursPerDay: r.plan.hoursPerDay || 4, startDate: r.plan.startDate || localISODate(new Date()) };
+        done = new Set(r.plan.done || []);
+      }
+    } catch(e){ /* fall through to a fresh setup */ }
+  } else {
+    try {
+      const c = JSON.parse(localStorage.getItem(planLocalKey(subject, 'cfg')) || 'null');
+      if (c && c.testDate) cfg = c;
+      done = new Set(JSON.parse(localStorage.getItem(planLocalKey(subject, 'done')) || '[]'));
+    } catch(e){}
+  }
+  PLAN = { subject, def, cfg, done, isPro, modIds, gen: null };
+  if (!cfg) { renderPlanSetup(false); return; }
+  PLAN.gen = window.generateStudyPlan(def, cfg);
+  renderPlanBody();
+}
+function renderPlanSetup(editing){
+  const v = $('view-plan');
+  const def = PLAN.def;
+  const today = new Date();
+  const defDate = PLAN.cfg ? PLAN.cfg.testDate : localISODate(new Date(today.getTime() + 70 * 86400000));
+  const defHours = PLAN.cfg ? PLAN.cfg.hoursPerDay : 4;
+  v.innerHTML = `
+    <p class="muted"><a href="#/subject/${encodeURIComponent(PLAN.subject)}">← ${esc(PLAN.subject)}</a></p>
+    <h2 class="section-title" style="margin-top:8px">📅 ${esc(def.testName)} Study Plan</h2>
+    <p class="muted" style="margin-bottom:16px">${esc(def.tagline)} Three phases — content review, timed practice, then full-length simulations — with a StudyClash module, a game session, and a video lesson in every step.</p>
+    <div class="form">
+      <label>When is your ${esc(def.testName)}?</label>
+      <input type="date" id="plandate" value="${esc(defDate)}" min="${localISODate(today)}">
+      <label>How many hours a day can you study?</label>
+      <div class="tabs" id="planhours">
+        ${[2, 4, 6].map((h) => `<button class="tab${h === defHours ? ' active' : ''}" onclick="planPickHours(${h})">${h} hrs/day</button>`).join('')}
+      </div>
+      <button class="btn" onclick="savePlanSetup()">${editing ? 'Update my plan' : '✨ Generate my plan'}</button>
+      ${editing ? '<button class="btn ghost" style="margin-left:8px" onclick="renderPlanBody()">Cancel</button>' : ''}
+      <p class="muted" style="margin-top:12px">🆓 Free: the plan's first 2 modules, with their games and videos. ⭐ <b>Pro</b> unlocks the full plan — every module, game session, and video, all the way to test day.</p>
+      <div class="toast" id="plantoast"></div>
+    </div>`;
+  PLAN.pendingHours = defHours;
+}
+function planPickHours(h){
+  PLAN.pendingHours = h;
+  document.querySelectorAll('#planhours .tab').forEach((b, i) => b.classList.toggle('active', [2, 4, 6][i] === h));
+}
+async function savePlanSetup(){
+  const testDate = $('plandate').value;
+  if (!testDate) return toast('plantoast', 'err', 'Pick your test date first.');
+  if (new Date(testDate + 'T23:59:59') < new Date()) return toast('plantoast', 'err', 'That date is in the past — pick your upcoming test date.');
+  const cfg = { testDate, hoursPerDay: PLAN.pendingHours || 4, startDate: PLAN.cfg ? PLAN.cfg.startDate : localISODate(new Date()) };
+  PLAN.cfg = cfg;
+  if (ME) {
+    try { await api('PUT', '/api/plans/' + encodeURIComponent(PLAN.subject), cfg); }
+    catch(e){ return toast('plantoast', 'err', 'Could not save your plan: ' + e.message); }
+  } else {
+    try { localStorage.setItem(planLocalKey(PLAN.subject, 'cfg'), JSON.stringify(cfg)); } catch(e){}
+  }
+  PLAN.gen = window.generateStudyPlan(PLAN.def, cfg);
+  renderPlanBody();
+}
+function planProUpsell(){
+  if (!ME) { location.hash = '#/account'; return; }
+  location.hash = '#/account';
+}
+function planStepHtml(s){
+  const locked = !PLAN.isPro && !s.free;
+  const isDone = PLAN.done.has(s.key);
+  const modLinks = s.modules.map((t) => {
+    const id = PLAN.modIds[t];
+    return id ? `<a class="plan-mod" href="#/module/${id}">📘 ${esc(t.replace(/^.*?: /, ''))}</a>`
+              : `<a class="plan-mod" href="#/subject/${encodeURIComponent(PLAN.subject)}">📘 ${esc(t.replace(/^.*?: /, ''))}</a>`;
+  }).join('');
+  const g = GAMES.find((x) => x.id === s.game);
+  const firstId = PLAN.modIds[s.modules[0]];
+  const ids = s.modules.map((t) => PLAN.modIds[t]).filter(Boolean);
+  const gameHref = g && ids.length ? `/games/${g.id}.html?${ids.length > 1 ? 'sets=' + ids.join(',') : 'set=' + firstId}` : null;
+  const vids = s.videos.map((vd) => `<a class="plan-vid" href="${esc(vd.url)}" target="_blank" rel="noopener">▶ ${esc(vd.title)} <span>· ${esc(vd.by)}</span></a>`).join('');
+  if (locked) {
+    return `
+    <div class="plan-step locked">
+      <div class="plan-lock">🔒</div>
+      <div class="body">
+        <h3>${esc(s.title)} <span class="lvlbadge">PRO</span></h3>
+        <div class="meta">${esc(s.section)} · ~${s.minutes} min</div>
+        <p class="muted">${esc(s.topic)}</p>
+        <button class="btn small" onclick="planProUpsell()">⭐ Unlock with Pro — $3.99/mo</button>
+      </div>
+    </div>`;
+  }
+  return `
+  <div class="plan-step${isDone ? ' done' : ''}" id="step-${esc(s.key)}">
+    <input type="checkbox" ${isDone ? 'checked' : ''} onchange="togglePlanStep('${esc(s.key)}', this.checked)">
+    <div class="body">
+      <h3>${esc(s.title)}${s.free && !PLAN.isPro ? ' <span class="freepill">FREE</span>' : ''}</h3>
+      <div class="meta">${esc(s.section)} · ~${s.minutes} min</div>
+      <p class="muted">${esc(s.topic)}</p>
+      <div class="plan-links">${modLinks}</div>
+      ${gameHref ? `<div class="plan-links"><a class="gamebtn" href="${gameHref}">${g.icon} Play ${esc(g.title)} on this module</a></div>` : ''}
+      ${vids ? `<div class="plan-vids">${vids}</div>` : ''}
+    </div>
+  </div>`;
+}
+function renderPlanBody(){
+  const v = $('view-plan');
+  const gen = PLAN.gen, cfg = PLAN.cfg;
+  const total = gen.steps.length;
+  const doneCount = gen.steps.filter((s) => PLAN.done.has(s.key)).length;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  const phaseName = { 1: 'Phase 1 · Content Review', 2: 'Phase 2 · Practice', 3: 'Phase 3 · Full-Length & Review' };
+  let weeksHtml = '';
+  let curWeek = 0, curPhase = 0;
+  for (const s of gen.steps) {
+    if (s.phase !== curPhase) {
+      curPhase = s.phase;
+      weeksHtml += `<h2 class="section-title" style="margin-top:28px">${phaseName[curPhase]}</h2>`;
+      curWeek = 0;
+    }
+    if (s.week !== curWeek) {
+      curWeek = s.week;
+      const wk = gen.steps.filter((x) => x.week === curWeek && x.phase === curPhase);
+      weeksHtml += `<h3 class="band-title" style="margin:16px 0 8px">Week ${curWeek} <span class="muted" style="font-weight:400">· starts ${esc(wk[0].date)}</span></h3>`;
+    }
+    weeksHtml += planStepHtml(s);
+  }
+  v.innerHTML = `
+    <p class="muted"><a href="#/subject/${encodeURIComponent(PLAN.subject)}">← ${esc(PLAN.subject)}</a></p>
+    <h2 class="section-title" style="margin-top:8px">📅 ${esc(PLAN.def.testName)} Study Plan</h2>
+    <p class="muted" style="margin-bottom:6px">Test day: <b style="color:#fff">${esc(cfg.testDate)}</b> · ${cfg.hoursPerDay} hrs/day · ${gen.totalDays} days · started ${esc(cfg.startDate)}</p>
+    <p class="muted" style="margin-bottom:14px">${PLAN.isPro ? '⭐ Pro — the full plan is unlocked.' : '🆓 Free plan: the first 2 modules are open. <a href="#/account">Go Pro</a> to unlock all ' + total + ' steps.'}</p>
+    <div class="plan-progress">
+      <div class="plan-progress-head"><span id="planpct">${pct}% complete</span><span class="muted" id="plancount">${doneCount} of ${total} steps</span></div>
+      <div class="plan-bar"><span id="planbar" style="width:${pct}%"></span></div>
+    </div>
+    <button class="btn ghost small" onclick="renderPlanSetup(true)">⚙️ Adjust test date / hours</button>
+    ${weeksHtml}`;
+}
+async function togglePlanStep(key, on){
+  if (on) PLAN.done.add(key); else PLAN.done.delete(key);
+  const row = $('step-' + key);
+  if (row) row.classList.toggle('done', on);
+  const gen = PLAN.gen;
+  const total = gen.steps.length;
+  const doneCount = gen.steps.filter((s) => PLAN.done.has(s.key)).length;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  if ($('planpct')) $('planpct').textContent = pct + '% complete';
+  if ($('plancount')) $('plancount').textContent = doneCount + ' of ' + total + ' steps';
+  if ($('planbar')) $('planbar').style.width = pct + '%';
+  if (ME) {
+    try { await api('POST', '/api/plans/' + encodeURIComponent(PLAN.subject) + '/steps', { stepKey: key, done: on }); }
+    catch(e){ console.error('plan step save failed', e); }
+  } else {
+    try { localStorage.setItem(planLocalKey(PLAN.subject, 'done'), JSON.stringify([...PLAN.done])); } catch(e){}
+  }
 }
 
 // ---------- module detail ----------

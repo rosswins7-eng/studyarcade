@@ -56,6 +56,17 @@ CREATE TABLE IF NOT EXISTS sessions (
   sid TEXT PRIMARY KEY,
   sess TEXT NOT NULL,
   expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS plan_progress (
+  user_id INTEGER NOT NULL,
+  subject TEXT NOT NULL,
+  test_date TEXT,
+  hours_per_day REAL,
+  start_date TEXT,
+  done_json TEXT NOT NULL DEFAULT '[]',
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (user_id, subject),
+  FOREIGN KEY (user_id) REFERENCES users(id)
 );`;
 
 async function init() {
@@ -225,6 +236,26 @@ const q = {
   addXp: async (userId, amount) => {
     db.prepare('UPDATE users SET xp = xp + ? WHERE id = ?').run(amount, userId);
     return db.prepare('SELECT xp FROM users WHERE id = ?').get(userId).xp;
+  },
+  // Study plans: one row per (user, subject) holding the setup + done step keys.
+  getPlan: async (userId, subject) =>
+    db.prepare('SELECT * FROM plan_progress WHERE user_id = ? AND subject = ?').get(userId, subject),
+  savePlan: async (userId, subject, f) => {
+    db.prepare(`INSERT INTO plan_progress (user_id, subject, test_date, hours_per_day, start_date, updated_at)
+                VALUES (?, ?, ?, ?, ?, datetime('now'))
+                ON CONFLICT(user_id, subject) DO UPDATE SET
+                  test_date = excluded.test_date, hours_per_day = excluded.hours_per_day,
+                  start_date = excluded.start_date, updated_at = datetime('now')`)
+      .run(userId, subject, f.testDate || null, f.hoursPerDay || null, f.startDate || null);
+    return db.prepare('SELECT * FROM plan_progress WHERE user_id = ? AND subject = ?').get(userId, subject);
+  },
+  setPlanDone: async (userId, subject, doneKeys) => {
+    db.prepare(`INSERT INTO plan_progress (user_id, subject, done_json, updated_at)
+                VALUES (?, ?, ?, datetime('now'))
+                ON CONFLICT(user_id, subject) DO UPDATE SET
+                  done_json = excluded.done_json, updated_at = datetime('now')`)
+      .run(userId, subject, JSON.stringify(doneKeys || []));
+    return db.prepare('SELECT * FROM plan_progress WHERE user_id = ? AND subject = ?').get(userId, subject);
   },
 };
 

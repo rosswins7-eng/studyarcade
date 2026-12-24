@@ -78,6 +78,31 @@ footer { border-top: 1px solid #232a55; padding: 24px 18px; text-align: center; 
 footer .logo { margin: 0 0 6px; display: inline-block; }
 a { color: #8b7bff; }
 </style>
+/* ---------- study plans ---------- */
+.plan-banner { margin-bottom: 20px; border-color: #7c5cff; background: linear-gradient(135deg, #1a2044, #161b3a); }
+.plan-progress { background: #161b3a; border: 1px solid #2c3468; border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; }
+.plan-progress-head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; margin-bottom: 10px; }
+.plan-bar { height: 12px; background: #262c55; border-radius: 99px; overflow: hidden; }
+.plan-bar span { display: block; height: 100%; background: linear-gradient(90deg, #7c5cff, #00d4ff); border-radius: 99px; transition: width .3s; }
+.plan-step { background: #161b3a; border: 1px solid #2c3468; border-radius: 16px; padding: 16px 18px; margin-bottom: 10px; display: flex; gap: 14px; align-items: flex-start; }
+.plan-step input[type=checkbox] { width: 24px; height: 24px; margin-top: 3px; accent-color: #22c55e; flex-shrink: 0; cursor: pointer; }
+.plan-step .body { flex: 1; min-width: 0; }
+.plan-step h3 { font-size: 1rem; margin-bottom: 3px; }
+.plan-step .meta { font-size: .8rem; color: #a7b0d8; margin-bottom: 6px; }
+.plan-step.done { border-color: #22c55e; }
+.plan-step.done h3 { color: #bbf7d0; }
+.plan-step.locked { opacity: .92; border-style: dashed; }
+.plan-lock { font-size: 1.3rem; margin-top: 2px; flex-shrink: 0; }
+.freepill { display: inline-block; font-size: .7rem; font-weight: 800; color: #052e12; background: #22c55e; border-radius: 99px; padding: 2px 9px; margin-left: 6px; vertical-align: 2px; }
+.plan-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.plan-mod { padding: 8px 13px; border-radius: 10px; background: #232a55; border: 1px solid #3a4488; color: #fff; font-weight: 600; font-size: .86rem; text-decoration: none; }
+.plan-mod:hover { border-color: #7c5cff; }
+.plan-vids { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.plan-vid { color: #8b7bff; font-weight: 600; font-size: .9rem; text-decoration: none; }
+.plan-vid span { color: #a7b0d8; font-weight: 400; }
+.plan-vid:hover { text-decoration: underline; }
+.form input[type=date] { width: 100%; background: #0e1330; border: 1px solid #3a4488; border-radius: 12px; color: #eef1ff; padding: 12px 14px; font-size: .94rem; font-family: inherit; margin-bottom: 6px; }
+@media (max-width: 640px) { .plan-step { padding: 14px; } .plan-step h3 { font-size: .95rem; } }
 
 /* ---------- profile customization ---------- */
 @property --fa { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
