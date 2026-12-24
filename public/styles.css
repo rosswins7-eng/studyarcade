@@ -103,6 +103,14 @@ a { color: #8b7bff; }
 .plan-vid:hover { text-decoration: underline; }
 .form input[type=date] { width: 100%; background: #0e1330; border: 1px solid #3a4488; border-radius: 12px; color: #eef1ff; padding: 12px 14px; font-size: .94rem; font-family: inherit; margin-bottom: 6px; }
 @media (max-width: 640px) { .plan-step { padding: 14px; } .plan-step h3 { font-size: .95rem; } }
+.plan-rewards { background: #161b3a; border: 1px solid #2c3468; border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; }
+.plan-rewards h3 { margin-bottom: 12px; font-size: 1rem; }
+.reward-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.reward-chip { display: flex; gap: 10px; align-items: center; background: #12162f; border: 1px solid #2c3468; border-radius: 12px; padding: 10px 12px; }
+.reward-chip.earned { border-color: #ffd166; }
+.reward-chip:not(.earned) { opacity: .55; }
+.reward-chip .rc-name { font-weight: 800; font-size: .9rem; }
+.reward-chip .rc-req { font-size: .78rem; color: #a7b0d8; line-height: 1.4; }
 
 /* ---------- profile customization ---------- */
 @property --fa { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
@@ -122,6 +130,11 @@ a { color: #8b7bff; }
 .frame-glimmer::after { content: '✨'; position: absolute; top: -.45em; right: -.45em; font-size: .55em; animation: fa-pulse 1.4s ease-in-out infinite alternate; }
 .frame-glimmer::before { content: '✨'; position: absolute; bottom: -.4em; left: -.4em; font-size: .4em; animation: fa-pulse 1.4s .7s ease-in-out infinite alternate; }
 .frame-founder { background: conic-gradient(from var(--fa), #fff3b0, #ffd700, #b8860b, #ffe27a, #ffd700, #fff3b0); animation: fa-spin 6s linear infinite; box-shadow: 0 0 16px 4px rgba(255,215,0,.65); }
+.frame-plan-bronze { background: linear-gradient(135deg, #e8b07d, #9c6b30); box-shadow: 0 0 8px 1px rgba(205,143,82,.45); }
+.frame-plan-silver { background: linear-gradient(135deg, #ffffff, #9fb2cc); box-shadow: 0 0 10px 2px rgba(200,215,240,.5); }
+.frame-plan-gold { background: conic-gradient(from var(--fa), #fff3b0, #ffd700, #f5a623, #ffe27a, #ffd700, #fff3b0); animation: fa-spin 7s linear infinite; box-shadow: 0 0 14px 3px rgba(255,209,102,.55); }
+.frame-plan-gold::after { content: '🦷'; position: absolute; top: -.45em; right: -.45em; font-size: .5em; animation: fa-pulse 1.4s ease-in-out infinite alternate; }
+.avatar-wrap .avatar svg { width: 1.5em; height: 1.5em; display: block; }
 .frame-founder::after { content: '🏆'; position: absolute; top: -.45em; right: -.45em; font-size: .5em; animation: fa-pulse 1.4s ease-in-out infinite alternate; }
 @keyframes fa-spin { to { --fa: 360deg; } }
 @keyframes fa-pulse { from { transform: scale(.75) rotate(-8deg); opacity: .7; } to { transform: scale(1.2) rotate(10deg); opacity: 1; } }

@@ -4,6 +4,9 @@ const session = require('express-session');
 const bcrypt = require('bcryptjs');
 const path = require('path');
 const db = require('./db');
+// Study plan templates + generator + reward milestones, shared with the
+// client (public/plans.js is require()-able) so unlock logic never drifts.
+const { STUDY_PLANS, generatePlan, planMilestones } = require('./public/plans.js');
 
 const app = express();
 app.set('trust proxy', 1);
@@ -115,6 +118,11 @@ const xpForLevel = (n) => 50 * n * (n - 1);
 // Levels are the progression currency: cosmetics unlock as you level, all the
 // way to the Lv 1000 glimmering frame. The server is the source of truth —
 // PATCH /api/auth/profile enforces unlock levels, the frontend just renders.
+// Items may instead carry a `plan: '<milestone>'` gate (Study Plan rewards,
+// enforced from plan_progress — see planRewardsForUser) or `founder: true`.
+// Toothy — the Study Plan tooth mascot, hand-drawn inline SVG (no external
+// assets) in the site palette (navy #0b0e22 / #2c3468, gold #ffd166).
+const TOOTH_SVG = '<svg viewBox="0 0 64 64" width="1.5em" height="1.5em" style="display:block" role="img" aria-label="Toothy the tooth"><path d="M32 5c5-2.6 12-3 17 0 6 3.6 8.5 10 7.6 17-.7 5.4-2.3 9.4-3.1 15-.7 4.9-1.3 11-4.9 11.6-3.4.6-4.4-4.6-5.9-9.4-1-3.2-2.4-5.2-4.7-5.2s-3.7 2-4.7 5.2c-1.5 4.8-2.5 10-5.9 9.4-3.6-.6-4.2-6.7-4.9-11.6-.8-5.6-2.4-9.6-3.1-15C7.5 15 10 8.6 16 5c5-3 11-2.6 16 0z" fill="#f4f8ff" stroke="#2c3468" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="17.5" cy="33" rx="3.2" ry="2.1" fill="#ff9fb2" opacity=".85"/><ellipse cx="46.5" cy="33" rx="3.2" ry="2.1" fill="#ff9fb2" opacity=".85"/><circle cx="24" cy="26" r="3.1" fill="#0b0e22"/><circle cx="40" cy="26" r="3.1" fill="#0b0e22"/><circle cx="25.2" cy="24.8" r="1.1" fill="#ffffff"/><circle cx="41.2" cy="24.8" r="1.1" fill="#ffffff"/><path d="M26 34.5Q32 39.5 38 34.5" fill="none" stroke="#0b0e22" stroke-width="2.5" stroke-linecap="round"/><path d="M52 1.5l1.6 4.6 4.6 1.6-4.6 1.6L52 13.9l-1.6-4.6-4.6-1.6 4.6-1.6z" fill="#ffd166" stroke="#b8860b" stroke-width="1" stroke-linejoin="round"/></svg>';
 const PROFILE_CATALOG = {
   avatars: [
     { id: 'smile', e: '😀', name: 'Smiley', min: 1 }, { id: 'owl', e: '🦉', name: 'Owl', min: 1 },
@@ -131,6 +139,7 @@ const PROFILE_CATALOG = {
     { id: 'pumpkin', e: '🎃', name: 'Pumpkin', min: 1 }, { id: 'ghost', e: '👻', name: 'Ghost', min: 1 },
     { id: 'bat', e: '🦇', name: 'Bat', min: 3 }, { id: 'skull', e: '💀', name: 'Skull', min: 5 },
     { id: 'wizard', e: '🧙', name: 'Wizard', min: 8 },
+    { id: 'tooth', e: '🦷', name: 'Toothy', min: 1, plan: 'module1', svg: TOOTH_SVG },
     { id: 'founder-lion', e: '🦁', name: 'Founder Lion', min: 1, founder: true },
     { id: 'founder-eagle', e: '🦅', name: 'Founder Eagle', min: 1, founder: true },
     { id: 'founder-wolf', e: '🐺', name: 'Founder Wolf', min: 1, founder: true }
@@ -142,6 +151,9 @@ const PROFILE_CATALOG = {
     { id: 'galaxyswirl', name: 'Galaxy Swirl', min: 100 }, { id: 'rainbow', name: 'Rainbow Pulse', min: 250 },
     { id: 'glimmer', name: '✨ Glimmering', min: 1000 },
     { id: 'spooky', name: '🎃 Haunted Aura', min: 5 },
+    { id: 'plan-bronze', name: 'Plan Bronze Ring', min: 1, plan: 'module1' },
+    { id: 'plan-silver', name: 'Plan Silver Ring', min: 1, plan: 'half' },
+    { id: 'plan-gold', name: 'Plan Gold Ring', min: 1, plan: 'full' },
     { id: 'founder', name: '🏆 Founder Gold', min: 1, founder: true }
   ],
   colors: [
@@ -174,7 +186,7 @@ function cosmeticsOf(u) {
   const co = catItem('colors', u.color_id) || PROFILE_CATALOG.colors[0];
   const ti = catItem('titles', u.title_id) || PROFILE_CATALOG.titles[0];
   return {
-    avatar_id: av.id, avatar: av.e,
+    avatar_id: av.id, avatar: av.e, avatar_svg: av.svg || null,
     frame_id: fr.id, frame_name: fr.name,
     color_id: co.id, color_css: co.css,
     title_id: ti.id, title: ti.text,
@@ -299,6 +311,7 @@ app.patch('/api/auth/profile', authed, ah(async (req, res) => {
   const u = await db.getUserById(req.session.userId);
   if (!u) return res.status(401).json({ error: 'Sign in required.' });
   const lvl = levelOf(u);
+  const planEarned = await planRewardsForUser(u);
   const b = req.body || {};
   const fields = {};
   const pick = (kind, key) => {
@@ -306,6 +319,7 @@ app.patch('/api/auth/profile', authed, ah(async (req, res) => {
     const item = catItem(kind, b[key]);
     if (!item) { res.status(400).json({ error: 'Unknown ' + key.replace('_id', '') + '.' }); return false; }
     if (item.founder && !isFounderUser(u)) { res.status(403).json({ error: '🏆 "' + (item.name || item.text) + '" is a Founder exclusive — only the first ' + FOUNDER_LIMIT + ' Pro users ever unlock it.', locked: true, founder: true }); return false; }
+    if (item.plan && !planEarned[item.plan]) { res.status(403).json({ error: '🏆 "' + (item.name || item.text) + '" is a Study Plan reward — ' + PLAN_REWARD_LABELS[item.plan] + ' to unlock it.', locked: true, plan: item.plan }); return false; }
     if (lvl < item.min) { res.status(403).json({ error: '🔒 "' + (item.name || item.text) + '" unlocks at level ' + item.min + ' — you are level ' + lvl + '.', locked: true, need: item.min }); return false; }
     fields[key] = item.id;
     return true;
@@ -604,6 +618,45 @@ app.post('/api/generate', authed, ah(async (req, res) => {
     creatorId: req.session.userId,
   });
   res.json({ ok: true, id: r.id, message: `Built ${questions.length} questions from ${pairs.length} terms — your module is live!` });
+}));
+
+// ---------- study plan cosmetic rewards ----------
+// Finishing plan work earns profile cosmetics: the Toothy avatar + Plan
+// Bronze Ring for completing the plan's first module, the Plan Silver Ring
+// at 50%, the Plan Gold Ring at 100%. Earned state is computed from real
+// plan_progress rows with the shared plans.js milestone logic — never
+// trusted from the client. Owner-comp accounts have every cosmetic unlocked
+// (the same rule as levels), so they earn these too.
+const PLAN_REWARD_LABELS = {
+  module1: 'finish every content-review step of your study plan\'s first module',
+  half: 'reach 50% of a study plan',
+  full: 'complete 100% of a study plan',
+};
+async function planRewardsForUser(u) {
+  const earned = { module1: false, half: false, full: false };
+  if (!u) return earned;
+  if (LIFETIME_PRO_EMAILS.has((u.email || '').toLowerCase()))
+    return { module1: true, half: true, full: true };
+  for (const subject of Object.keys(STUDY_PLANS)) {
+    const row = await db.getPlan(u.id, subject);
+    if (!row || !row.test_date) continue;
+    const gen = generatePlan(STUDY_PLANS[subject], {
+      testDate: row.test_date, hoursPerDay: row.hours_per_day || 4,
+      startDate: row.start_date || undefined,
+    });
+    let done = [];
+    try { done = JSON.parse(row.done_json || '[]'); } catch (e) { done = []; }
+    const m = planMilestones(gen, new Set(done));
+    if (m.module1) earned.module1 = true;
+    if (m.half) earned.half = true;
+    if (m.full) earned.full = true;
+  }
+  return earned;
+}
+app.get('/api/plan-rewards', authed, ah(async (req, res) => {
+  const u = await db.getUserById(req.session.userId);
+  if (!u) return res.status(401).json({ error: 'Sign in required.' });
+  res.json({ earned: await planRewardsForUser(u), labels: PLAN_REWARD_LABELS });
 }));
 
 // ---------- study plans ----------

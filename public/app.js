@@ -319,6 +319,7 @@ async function renderPlan(subject){
     const data = await api('GET', '/api/subjects/' + encodeURIComponent(subject));
     data.modules.forEach((m) => { modIds[m.module] = m.id; });
   } catch(e){ /* links fall back to the subject page */ }
+  if (!CATALOG) { try { CATALOG = await api('GET', '/api/profile/catalog'); } catch(e){ /* tooth falls back to the 🦷 emoji */ } }
   let cfg = null, done = new Set(), isPro = !!(ME && ME.is_pro);
   if (ME) {
     try {
@@ -426,6 +427,28 @@ function planStepHtml(s){
     </div>
   </div>`;
 }
+// Rewards strip for the plan page: Toothy + the three Plan rings, computed
+// from live plan progress with the shared plans.js milestone logic (guests
+// included — their progress is local, equipping needs an account).
+function planRewardsStripHtml(){
+  if (!window.planMilestones || !PLAN || !PLAN.gen) return '';
+  const m = window.planMilestones(PLAN.gen, PLAN.done);
+  const tooth = CATALOG ? CATALOG.avatars.find((a) => a.id === 'tooth') : null;
+  const toothFace = `<span class="avatar-wrap frame-none avatar-sm"><span class="avatar">${tooth && tooth.svg ? tooth.svg : '🦷'}</span></span>`;
+  const chip = (earned, face, name, req) => `
+      <div class="reward-chip${earned ? ' earned' : ''}">${face}<div class="rc-body"><div class="rc-name">${earned ? '✅' : '🔒'} ${esc(name)}</div><div class="rc-req">${esc(req)}</div></div></div>`;
+  return `
+  <div class="plan-rewards" id="planrewards">
+    <h3>🏆 Plan rewards</h3>
+    <div class="reward-row">
+      ${chip(m.module1, toothFace, 'Toothy avatar', 'Finish module 1 — ' + (m.firstModule ? m.firstModule.replace(/^.*?: /, '') : '') + ' (' + m.moduleDone + '/' + m.moduleSteps + ' steps)')}
+      ${chip(m.module1, avatarHtml({ avatar: '😀', frame_id: 'plan-bronze' }, 'avatar-sm'), 'Plan Bronze Ring', 'Finish module 1 of your plan')}
+      ${chip(m.half, avatarHtml({ avatar: '😀', frame_id: 'plan-silver' }, 'avatar-sm'), 'Plan Silver Ring', 'Reach 50% of your plan (' + m.doneCount + '/' + m.total + ' steps)')}
+      ${chip(m.full, avatarHtml({ avatar: '😀', frame_id: 'plan-gold' }, 'avatar-sm'), 'Plan Gold Ring', 'Complete 100% of your plan')}
+    </div>
+    <p class="muted" style="margin-top:10px">${ME ? 'Equip unlocked rewards in <a href="#/account">your profile studio</a>.' : '<a href="#/account">Sign in</a> to equip unlocked rewards on your profile.'}</p>
+  </div>`;
+}
 function renderPlanBody(){
   const v = $('view-plan');
   const gen = PLAN.gen, cfg = PLAN.cfg;
@@ -457,10 +480,13 @@ function renderPlanBody(){
       <div class="plan-progress-head"><span id="planpct">${pct}% complete</span><span class="muted" id="plancount">${doneCount} of ${total} steps</span></div>
       <div class="plan-bar"><span id="planbar" style="width:${pct}%"></span></div>
     </div>
+    ${planRewardsStripHtml()}
+    <div class="toast" id="plantoast"></div>
     <button class="btn ghost small" onclick="renderPlanSetup(true)">⚙️ Adjust test date / hours</button>
     ${weeksHtml}`;
 }
 async function togglePlanStep(key, on){
+  const beforeMs = window.planMilestones ? window.planMilestones(PLAN.gen, PLAN.done) : null;
   if (on) PLAN.done.add(key); else PLAN.done.delete(key);
   const row = $('step-' + key);
   if (row) row.classList.toggle('done', on);
@@ -471,6 +497,19 @@ async function togglePlanStep(key, on){
   if ($('planpct')) $('planpct').textContent = pct + '% complete';
   if ($('plancount')) $('plancount').textContent = doneCount + ' of ' + total + ' steps';
   if ($('planbar')) $('planbar').style.width = pct + '%';
+  // Refresh the rewards strip and celebrate any milestone this step crossed.
+  const strip = $('planrewards');
+  if (strip) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = planRewardsStripHtml();
+    if (tmp.firstElementChild) strip.replaceWith(tmp.firstElementChild);
+  }
+  if (beforeMs && window.planMilestones) {
+    const afterMs = window.planMilestones(PLAN.gen, PLAN.done);
+    const names = { module1: 'Toothy avatar + Plan Bronze Ring', half: 'Plan Silver Ring', full: 'Plan Gold Ring' };
+    for (const k of ['module1', 'half', 'full'])
+      if (!beforeMs[k] && afterMs[k]) toast('plantoast', 'ok', '🏆 Reward unlocked: ' + names[k] + '! Equip it in your profile studio.');
+  }
   if (ME) {
     try { await api('POST', '/api/plans/' + encodeURIComponent(PLAN.subject) + '/steps', { stepKey: key, done: on }); }
     catch(e){ console.error('plan step save failed', e); }
@@ -701,12 +740,26 @@ async function manageBilling(){
 // ---------- profile customization ----------
 let CATALOG = null, draft = null;
 function avatarHtml(c, cls){
-  return `<span class="avatar-wrap frame-${esc(c.frame_id || 'none')} ${cls || ''}"><span class="avatar">${c.avatar || '😀'}</span></span>`;
+  return `<span class="avatar-wrap frame-${esc(c.frame_id || 'none')} ${cls || ''}"><span class="avatar">${c.avatar_svg || c.avatar || '😀'}</span></span>`;
 }
+// Catalog items are emoji faces, except drawn cosmetics (Toothy) which carry
+// inline SVG markup instead.
+const avatarFace = (a) => (a && (a.svg || a.e)) || '😀';
+// Study Plan cosmetic rewards: what each plan milestone asks for, in words.
+const PLAN_WHY = {
+  module1: 'finish every content-review step of your study plan\'s first module',
+  half: 'reach 50% of a study plan',
+  full: 'complete 100% of a study plan',
+};
+const PLAN_TAGS = { module1: '🏆 Plan: module 1', half: '🏆 Plan: 50%', full: '🏆 Plan: 100%' };
+let PLAN_EARNED = null; // { module1, half, full } from /api/plan-rewards
 async function renderCustomize(){
   const host = $('customize');
   if (!host || !ME) return;
   if (!CATALOG) { try { CATALOG = await api('GET', '/api/profile/catalog'); } catch(e){ host.innerHTML = ''; return; } }
+  // Refreshed every render (like the founders count below) so a reward earned
+  // on the plan page unlocks here without a page reload.
+  try { const r = await api('GET', '/api/plan-rewards'); PLAN_EARNED = r.earned || {}; } catch(e){ if (PLAN_EARNED === null) PLAN_EARNED = {}; }
   if (!draft) draft = { avatar_id: ME.avatar_id, frame_id: ME.frame_id, color_id: ME.color_id, title_id: ME.title_id };
   const lvl = ME.level || levelFor(ME.xp || 0);
   const av = CATALOG.avatars.find(a => a.id === draft.avatar_id) || CATALOG.avatars[0];
@@ -715,15 +768,16 @@ async function renderCustomize(){
   const ti = CATALOG.titles.find(t => t.id === draft.title_id) || CATALOG.titles[0];
   const locked = (min) => lvl < min;
   const isFounder = !!ME.founder_number;
-  const itemLocked = (item) => item.founder ? !isFounder : lvl < item.min;
-  const itemLockTag = (item) => item.founder ? '🏆 First 100 Pro' : '🔒 Lv ' + item.min;
-  const pickBtn = (kind, item, inner) => `<button class="pick${draft[kind] === item.id ? ' sel' : ''}${itemLocked(item) ? ' locked' : ''}" title="${esc(item.name || item.text)}${itemLocked(item) ? ' — ' + (item.founder ? 'Founder exclusive: the first 100 Pro users only' : 'unlocks at Lv ' + item.min) : ''}" onclick="pickCosmetic('${kind}','${item.id}',${item.min},${item.founder ? 1 : 0})">${inner}${itemLocked(item) ? `<span class="lock">${itemLockTag(item)}</span>` : ''}</button>`;
+  const itemLocked = (item) => item.plan ? !(PLAN_EARNED && PLAN_EARNED[item.plan]) : (item.founder ? !isFounder : lvl < item.min);
+  const itemLockTag = (item) => item.plan ? (PLAN_TAGS[item.plan] || '🏆 Plan reward') : (item.founder ? '🏆 First 100 Pro' : '🔒 Lv ' + item.min);
+  const itemLockWhy = (item) => item.plan ? 'Study Plan reward — ' + (PLAN_WHY[item.plan] || 'make more plan progress') : (item.founder ? 'Founder exclusive: the first 100 Pro users only' : 'unlocks at Lv ' + item.min);
+  const pickBtn = (kind, item, inner) => `<button class="pick${draft[kind] === item.id ? ' sel' : ''}${itemLocked(item) ? ' locked' : ''}" title="${esc(item.name || item.text)}${itemLocked(item) ? ' — ' + esc(itemLockWhy(item)) : ''}" onclick="pickCosmetic('${kind}','${item.id}',${item.min},${item.founder ? 1 : 0},'${item.plan || ''}')">${inner}${itemLocked(item) ? `<span class="lock">${itemLockTag(item)}</span>` : ''}</button>`;
   host.innerHTML = `
   <div class="card" style="margin-bottom:24px">
     <h3 style="margin-bottom:6px">🎨 Your profile</h3>
-    <p class="muted" style="margin-bottom:14px">This is how other players see you — on leaderboards and your public profile. Playing earns XP, XP earns levels, and levels unlock the good stuff… all the way to the ✨ Glimmering frame at Lv 1000.</p>
+    <p class="muted" style="margin-bottom:14px">This is how other players see you — on leaderboards and your public profile. Playing earns XP, XP earns levels, and levels unlock the good stuff… all the way to the ✨ Glimmering frame at Lv 1000. Study Plans have their own rewards too — finish plan modules to earn Toothy 🦷 and the Plan rings.</p>
     <div class="profile-banner" style="background:${co.css}">
-      ${avatarHtml({ avatar: av.e, frame_id: fr.id }, 'avatar-lg')}
+      ${avatarHtml({ avatar: av.e, avatar_svg: av.svg, frame_id: fr.id }, 'avatar-lg')}
       <div>
         <div class="pb-name">${esc(ME.name)} <span class="lvlbadge">Lv ${lvl}</span>${ME.is_pro ? ' <span class="lvlbadge">PRO</span>' : ''}${ME.founder_number ? ' <span class="lvlbadge">🏆 FOUNDER #' + ME.founder_number + '</span>' : ''}</div>
         <div class="pb-title">${esc(ti.text)}</div>
@@ -731,9 +785,9 @@ async function renderCustomize(){
       </div>
     </div>
     <h4 class="picklabel">Avatar</h4>
-    <div class="picker-grid">${CATALOG.avatars.map(a => pickBtn('avatar_id', a, a.e)).join('')}</div>
+    <div class="picker-grid">${CATALOG.avatars.map(a => pickBtn('avatar_id', a, avatarFace(a))).join('')}</div>
     <h4 class="picklabel">Icon frame</h4>
-    <div class="picker-grid frames">${CATALOG.frames.map(f => pickBtn('frame_id', f, avatarHtml({ avatar: av.e, frame_id: f.id }, 'avatar-sm'))).join('')}</div>
+    <div class="picker-grid frames">${CATALOG.frames.map(f => pickBtn('frame_id', f, avatarHtml({ avatar: av.e, avatar_svg: av.svg, frame_id: f.id }, 'avatar-sm'))).join('')}</div>
     <h4 class="picklabel">Banner color</h4>
     <div class="pickrow">${CATALOG.colors.map(c => `<button class="swatch${draft.color_id === c.id ? ' sel' : ''}${locked(c.min) ? ' locked' : ''}" style="background:${c.css}" title="${esc(c.name)}${locked(c.min) ? ' — unlocks at Lv ' + c.min : ''}" onclick="pickCosmetic('color_id','${c.id}',${c.min})">${locked(c.min) ? '🔒' : ''}</button>`).join('')}</div>
     <h4 class="picklabel">Title</h4>
@@ -753,8 +807,14 @@ async function renderCustomize(){
       : '🏆 <b>Founder pack:</b> the first 100 Pro users ever get 3 exclusive avatars, the Founder Gold frame, and the Founder 💯 title — never available again after that. <b>' + f.remaining + ' of 100 spots left.</b>';
   }).catch(() => {});
 }
-function pickCosmetic(kind, id, min, founder){
+function pickCosmetic(kind, id, min, founder, plan){
   const lvl = ME.level || levelFor(ME.xp || 0);
+  if (plan) {
+    if (!(PLAN_EARNED && PLAN_EARNED[plan])) { toast('profiletoast', 'err', '🏆 That is a Study Plan reward — ' + (PLAN_WHY[plan] || 'make more plan progress') + ' to unlock it.'); return; }
+    draft[kind] = id;
+    renderCustomize();
+    return;
+  }
   if (founder && !ME.founder_number) { toast('profiletoast', 'err', '🏆 That is a Founder exclusive — only the first 100 Pro users ever unlock it.'); return; }
   if (lvl < min) { toast('profiletoast', 'err', '🔒 That unlocks at level ' + min + ' — you are level ' + lvl + '. Keep playing!'); return; }
   draft[kind] = id;
@@ -897,7 +957,7 @@ function syncNav(){
   const xp = ME.xp || 0;
   const cur = xpForLevel(lvl), next = xpForLevel(lvl + 1);
   const pct = lvl >= 1000 ? 100 : (next > cur ? Math.min(100, Math.max(0, (xp - cur) / (next - cur) * 100)) : 100);
-  link.innerHTML = (ME.avatar || '👤') + ' ' + esc(ME.name.split(' ')[0]) +
+  link.innerHTML = (ME.avatar_svg || ME.avatar || '👤') + ' ' + esc(ME.name.split(' ')[0]) +
     ' <span class="lvlbadge">Lv ' + lvl + '</span>' +
     '<span class="xpbar" title="' + xp + ' / ' + next + ' XP"><span style="width:' + Math.round(pct) + '%"></span></span>';
 }

@@ -217,8 +217,37 @@
     return { totalDays, startDate: iso(start), testDate: cfg.testDate, hoursPerDay: hours, steps, freeModules };
   }
 
-  const api = { STUDY_PLANS, generatePlan };
+  // planMilestones(gen, doneSet) -> which Study Plan cosmetic rewards the
+  // progress has earned. Shared by the browser (rewards strip + profile
+  // picker) and the server (PATCH /api/auth/profile enforcement) so the two
+  // never drift. Milestones:
+  //   module1: every Phase 1 (content review) unit step of the plan's first
+  //            module is done. That module sits entirely inside the free
+  //            allowance, so the reward is earnable without Pro.
+  //   half:    >= 50% of all plan steps done.
+  //   full:    every plan step done.
+  function planMilestones(gen, done) {
+    const steps = (gen && gen.steps) || [];
+    const total = steps.length;
+    const doneCount = steps.filter((s) => done.has(s.key)).length;
+    const firstModule = (gen && gen.freeModules && gen.freeModules[0]) || null;
+    const modSteps = firstModule
+      ? steps.filter((s) => s.phase === 1 && s.kind === 'unit' && s.modules[0] === firstModule)
+      : [];
+    const moduleDone = modSteps.filter((s) => done.has(s.key)).length;
+    return {
+      total, doneCount,
+      pct: total ? doneCount / total : 0,
+      firstModule, moduleSteps: modSteps.length, moduleDone,
+      module1: modSteps.length > 0 && moduleDone === modSteps.length,
+      half: total > 0 && doneCount * 2 >= total,
+      full: total > 0 && doneCount === total,
+    };
+  }
+
+  const api = { STUDY_PLANS, generatePlan, planMilestones };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.STUDY_PLANS = STUDY_PLANS;
   root.generateStudyPlan = generatePlan;
+  root.planMilestones = planMilestones;
 })(typeof window !== 'undefined' ? window : globalThis);
