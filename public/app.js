@@ -23,6 +23,67 @@ const bandFor = (name) => {
   return b ? b.id : 'other';
 };
 
+// ---- Big Test Prep: exam-prep subjects are the selling point, so they get
+// their own showcase spot (Home + top of Subjects) instead of being buried
+// in the age-band grids. `plan: true` only where a Study Plan actually
+// exists in plans.js — never promise a plan that isn't live.
+const TEST_PREP = [
+  { subject: 'DAT Prep', exam: 'DAT', plan: true,
+    tagline: 'Dental Admission Test — the full study-plan treatment.',
+    points: [
+      '📅 Full study plan: set your test date, get a week-by-week plan of modules, games & videos',
+      '🆓 First modules FREE — start today, no card needed',
+      '🦷 Finish module 1 to earn the Toothy avatar + plan rings',
+      '💸 Full plan $3.99/mo — not $100+ like other DAT prep',
+    ] },
+  { subject: 'SAT Prep', exam: 'SAT',
+    tagline: 'The full SAT — Math plus Reading & Writing.',
+    points: [
+      '🎯 Real SAT coverage: 6 math + 6 reading/writing modules',
+      '🎮 Learn by playing games, not grinding flashcards',
+      '🆓 Start FREE — the first modules of every subject are free',
+      '💸 Everything for $3.99/mo — not $100+ prep courses',
+    ] },
+  { subject: 'CompTIA Security+ Prep', exam: 'Security+',
+    tagline: 'Certification exam prep for the CompTIA Security+.',
+    points: [
+      '🔒 Game-based drills across the Security+ exam domains',
+      '🎮 Ten games turn dry security concepts into reps that stick',
+      '🆓 Start FREE — the first modules of every subject are free',
+      '💸 Everything for $3.99/mo — not $100+ like other cert prep',
+    ] },
+];
+const isTestPrep = (name) => TEST_PREP.some((t) => t.subject === name);
+function tpCard(s, gameId){
+  const t = TEST_PREP.find((x) => x.subject === s.subject);
+  if (!t) return '';
+  const hasPlan = !!(t.plan && window.STUDY_PLANS && window.STUDY_PLANS[t.subject]);
+  const subjHref = `#/subject/${encodeURIComponent(s.subject)}${gameId ? '?game=' + gameId : ''}`;
+  return `
+  <div class="tp-card">
+    <div class="tp-badge">⭐ TEST PREP</div>
+    <div class="icon">${iconFor(s.subject)}</div>
+    <h3>${esc(s.subject)}</h3>
+    <p class="tp-tag">${esc(t.tagline)}</p>
+    <div class="meta">${s.modules} modules · ${s.questions} questions</div>
+    <ul class="tp-points">${t.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+    ${hasPlan ? `<a class="btn" href="#/plan/${encodeURIComponent(s.subject)}">📅 Build my ${esc(t.exam)} plan</a>
+    <a class="btn ghost" href="${subjHref}">Browse modules</a>`
+    : `<a class="btn" href="${subjHref}">Start ${esc(t.exam)} Prep</a>`}
+  </div>`;
+}
+function tpSection(subjects, gameId){
+  const cards = TEST_PREP
+    .map((t) => subjects.find((s) => s.subject === t.subject))
+    .filter(Boolean)
+    .map((s) => tpCard(s, gameId)).join('');
+  if (!cards) return '';
+  return `
+    <h2 class="section-title">🏆 Big Test Prep</h2>
+    <p class="muted" style="margin:-6px 0 16px">The exams that decide your future get the full treatment — study plans, games, and videos for <b style="color:#ffd166">$3.99/mo</b>. The other guys charge $100+. We don't.</p>
+    <div class="tp-grid">${cards}</div>`;
+}
+
 // ---- K-12: grade selector (0 = Kindergarten) ----
 // Subject -> [first grade, last grade] it serves. Unmapped subjects are
 // college/career and stay out of the K-12 view.
@@ -132,6 +193,7 @@ async function renderHome(){
         <a class="btn ghost" href="#/create">✨ Create a set</a>
       </div>
     </div>
+    <div id="home-testprep"></div>
     <h2 class="section-title">The games</h2>
     <div class="cards">${games}</div>
     <h2 class="section-title">How it works</h2>
@@ -154,7 +216,10 @@ async function renderHome(){
     <div class="subj-grid" id="home-subjects"><p class="muted">Loading…</p></div>`;
   try {
     SUBJECTS = await api('GET', '/api/subjects');
-    $('home-subjects').innerHTML = SUBJECTS.map(s => `
+    // Big Test Prep subjects have their own showcase above — keep them out
+    // of the starter grid so they aren't listed twice on Home.
+    $('home-testprep').innerHTML = tpSection(SUBJECTS);
+    $('home-subjects').innerHTML = SUBJECTS.filter((s) => !isTestPrep(s.subject)).map(s => `
       <div class="subj" onclick="location.hash='#/subject/${encodeURIComponent(s.subject)}'">
         <div class="icon">${iconFor(s.subject)}</div><h3>${esc(s.subject)}</h3>
         <div class="meta">${s.modules} module${s.modules === 1 ? '' : 's'} · ${s.questions} questions</div>
@@ -179,11 +244,15 @@ async function renderSubjects(gameFilter){
   v.innerHTML = `
     <h2 class="section-title" style="margin-top:0">Subjects</h2>
     ${g ? `<p class="muted" style="margin-bottom:14px">Pick modules to play <b>${g.icon} ${esc(g.title)}</b> — or <a href="#/subjects">browse all</a>.</p>` : ''}
+    <div id="subj-testprep"></div>
     <div class="subj-grid" id="subj-list"><p class="muted">Loading…</p></div>`;
   try {
     SUBJECTS = await api('GET', '/api/subjects');
+    // Big Test Prep subjects sit in their own showcase above, not in the
+    // age bands below — they stay on this page, just in their selling spot.
+    $('subj-testprep').innerHTML = tpSection(SUBJECTS, g ? g.id : null);
     const byBand = {};
-    SUBJECTS.forEach((s) => { const b = bandFor(s.subject); (byBand[b] = byBand[b] || []).push(s); });
+    SUBJECTS.filter((s) => !isTestPrep(s.subject)).forEach((s) => { const b = bandFor(s.subject); (byBand[b] = byBand[b] || []).push(s); });
     const card = (s) => `
       <div class="subj" onclick="location.hash='#/subject/${encodeURIComponent(s.subject)}${g ? '?game=' + g.id : ''}'">
         <div class="icon">${iconFor(s.subject)}</div><h3>${esc(s.subject)}</h3>

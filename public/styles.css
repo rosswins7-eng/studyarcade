@@ -112,6 +112,20 @@ a { color: #8b7bff; }
 .reward-chip .rc-name { font-weight: 800; font-size: .9rem; }
 .reward-chip .rc-req { font-size: .78rem; color: #a7b0d8; line-height: 1.4; }
 
+/* ---------- big test prep showcase ---------- */
+.tp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.tp-card { position: relative; background: linear-gradient(160deg, #241a4d, #161b3a 60%); border: 1px solid rgba(255,209,102,.55); border-radius: 18px; padding: 22px; box-shadow: 0 0 22px rgba(255,209,102,.08); }
+.tp-card .icon { font-size: 2.2rem; margin-bottom: 10px; }
+.tp-card h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.tp-card .tp-tag { color: #eef1ff; font-size: .92rem; font-weight: 600; margin-bottom: 4px; }
+.tp-card .meta { font-size: .8rem; color: #a7b0d8; margin-bottom: 12px; }
+.tp-badge { position: absolute; top: 14px; right: 14px; font-size: .68rem; font-weight: 800; letter-spacing: .06em; color: #0b0e22; background: linear-gradient(135deg, #ffd166, #ff9f5c); border-radius: 99px; padding: 4px 10px; }
+.tp-points { list-style: none; margin-bottom: 16px; }
+.tp-points li { font-size: .88rem; color: #cfd6ff; line-height: 1.5; padding: 5px 0; border-bottom: 1px solid #232a55; }
+.tp-points li:last-child { border-bottom: none; }
+.tp-card .btn { margin: 0 8px 8px 0; }
+@media (max-width: 640px) { .tp-grid { grid-template-columns: 1fr; } .tp-card { padding: 18px; } }
+
 /* ---------- profile customization ---------- */
 @property --fa { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 .avatar-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; padding: 3px; background: transparent; vertical-align: middle; font-size: 20px; flex: none; }
