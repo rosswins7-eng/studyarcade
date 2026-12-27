@@ -56,6 +56,12 @@ const SCHEMA = [
     done_json TEXT NOT NULL DEFAULT '[]',
     updated_at TEXT NOT NULL DEFAULT (datetime('now')),
     PRIMARY KEY (user_id, subject))`,
+  `CREATE TABLE IF NOT EXISTS exam_results (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL, subject TEXT NOT NULL, mode TEXT NOT NULL,
+    total INTEGER NOT NULL, correct INTEGER NOT NULL, scaled INTEGER,
+    sections_json TEXT NOT NULL DEFAULT '[]',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')))`,
 ];
 
 async function init() {
@@ -267,4 +273,13 @@ module.exports = {
               [userId, subject, JSON.stringify(doneKeys || [])]);
     return get('SELECT * FROM plan_progress WHERE user_id = ? AND subject = ?', [userId, subject]);
   },
+  // Practice-exam results (Exam Mode) — mirrors db-sqlite.js.
+  addExamResult: async (userId, subject, mode, total, correct, scaled, sections) => {
+    const r = await run('INSERT INTO exam_results (user_id, subject, mode, total, correct, scaled, sections_json) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id',
+                        [userId, subject, mode, total | 0, correct | 0, scaled == null ? null : scaled | 0, JSON.stringify(sections || [])]);
+    return { id: norm(r)[0].id };
+  },
+  getExamResults: (userId, subject, limit) =>
+    all('SELECT * FROM exam_results WHERE user_id = ? AND subject = ? ORDER BY id DESC LIMIT ?',
+        [userId, subject, Math.min(200, limit | 0 || 50)]),
 };

@@ -68,6 +68,7 @@ function tpCard(s, gameId){
     <div class="meta">${s.modules} modules · ${s.questions} questions</div>
     <ul class="tp-points">${t.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
     ${hasPlan ? `<a class="btn" href="#/plan/${encodeURIComponent(s.subject)}">📅 Build my ${esc(t.exam)} plan</a>
+    <a class="btn ghost" href="#/exam">📝 Practice tests</a>
     <a class="btn ghost" href="${subjHref}">Browse modules</a>`
     : `<a class="btn" href="${subjHref}">Start ${esc(t.exam)} Prep</a>`}
   </div>`;
@@ -167,6 +168,9 @@ async function route(){
     else if (page === 'k12') { showView('k12'); await renderK12(arg, q.game); }
     else if (page === 'subject' && arg) { showView('subject'); await renderSubject(decodeURIComponent(arg), q.game); }
     else if (page === 'plan' && arg) { showView('plan'); await renderPlan(decodeURIComponent(arg)); }
+    else if (page === 'exam') { showView('exam'); await renderExam(arg ? decodeURIComponent(arg) : 'DAT Prep'); }
+    else if (page === 'pat') { showView('pat'); renderPat(); }
+    else if (page === 'flashcards' && arg) { showView('flashcards'); await renderFlashcards(arg); }
     else if (page === 'module' && arg) { showView('module'); await renderModule(arg, q.game); }
     else if (page === 'community') { showView('community'); await renderCommunity(); }
     else if (page === 'ranks') { showView('ranks'); await renderRanks(); }
@@ -329,6 +333,13 @@ async function renderSubject(subject, gameFilter){
         <h3>${esc(window.STUDY_PLANS[subject].testName)} Study Plan</h3>
         <p>${esc(window.STUDY_PLANS[subject].tagline)} Set your test date and daily hours — get a week-by-week plan of modules, games, and videos. First 2 modules free; the full plan is Pro.</p>
         <a class="btn" href="#/plan/${encodeURIComponent(subject)}">📅 Build my study plan</a>
+      </div>
+      <div class="card plan-banner">
+        <div class="icon">📝</div>
+        <h3>${esc(window.STUDY_PLANS[subject].testName)} Practice Tests &amp; PAT Trainer</h3>
+        <p>Timed section tests and a full-length simulation under real exam conditions — mark-for-review, no answers until you submit, an estimated scaled score (200–600) and per-section analytics. Plus the PAT Trainer: unlimited generated angle, hole-punch and cube-counting drills. The first section test and Angle Ranking are free.</p>
+        <a class="btn" href="#/exam">📝 Practice tests</a>
+        <a class="btn ghost" href="#/pat">👁️ PAT Trainer</a>
       </div>` : ''}
       <div id="modlist">${mods.map(m => `
         <div class="mod">
@@ -491,6 +502,7 @@ function planStepHtml(s){
       <div class="meta">${esc(s.section)} · ~${s.minutes} min</div>
       <p class="muted">${esc(s.topic)}</p>
       <div class="plan-links">${modLinks}</div>
+      ${s.kind === 'full' ? `<div class="plan-links"><a class="gamebtn" href="#/exam">📝 Take the timed full-length practice test</a></div>` : ''}
       ${gameHref ? `<div class="plan-links"><a class="gamebtn" href="${gameHref}">${g.icon} Play ${esc(g.title)} on this module</a></div>` : ''}
       ${vids ? `<div class="plan-vids">${vids}</div>` : ''}
     </div>
@@ -600,6 +612,7 @@ async function renderModule(id, game){
       <h2 class="section-title" style="margin-top:8px">${esc(m.module)}</h2>
       <p class="muted" style="margin-bottom:16px">${esc(m.description)}<br>${m.questionCount} questions · ${m.plays} plays · by ${esc(m.creator)}</p>
       <div class="ctarow" style="justify-content:flex-start;margin-bottom:24px">
+        <a class="gamebtn" href="#/flashcards/${m.id}">🃏 Flashcards</a>
         ${GAMES.map(g => `<a class="gamebtn" href="/games/${g.id}.html?set=${m.id}">${g.icon} Play ${esc(g.title)}</a>`).join('')}
       </div>
       <h2 class="section-title">🏆 Leaderboard</h2>
@@ -630,6 +643,87 @@ async function loadLb(id){
 }
 function setLbGame(g, id){ lbGame = g; renderModule(id); }
 
+
+// ---------- flashcards ----------
+// Every module doubles as a flashcard deck (front: the question, back: the
+// correct answer + explanation) — the study tool Crack DAT markets 50,000+
+// cards for. Decks are generated from the module itself, so all 9,000+
+// library questions are flashcards too. Know / still-learning progress
+// persists per module in localStorage.
+let FC = null;
+async function renderFlashcards(id){
+  const v = $('view-flashcards');
+  v.innerHTML = `<p class="muted">Loading flashcards…</p>`;
+  try {
+    const m = await api('GET', '/api/sets/' + id);
+    let saved = { know: [], learning: [] };
+    try { saved = JSON.parse(localStorage.getItem('sc_fc_' + id) || '{"know":[],"learning":[]}'); } catch(e){}
+    FC = { set: m, order: m.questions.map((_, i) => i), pos: 0, flipped: false,
+           know: new Set(saved.know || []), learning: new Set(saved.learning || []) };
+    fcRender();
+  } catch(e){
+    if (isProRequired(e)) {
+      v.innerHTML = `
+        <div class="card"><div class="icon">⭐</div><h3>This module is Pro</h3>
+        <p class="muted" style="margin:8px 0 14px">${esc(e.message)}</p>
+        <a class="btn" href="#/account">Go Pro — $3.99/mo</a></div>
+        <p class="muted" style="margin-top:14px"><a href="#/subjects">← Back to subjects</a></p>`;
+    } else {
+      v.innerHTML = `<p class="muted">Module not found. <a href="#/subjects">Back</a></p>`;
+    }
+  }
+}
+function fcSave(){ try { localStorage.setItem('sc_fc_' + FC.set.id, JSON.stringify({ know: [...FC.know], learning: [...FC.learning] })); } catch(e){} }
+function fcFront(q){
+  const t = String(q.q || '');
+  if (t.startsWith('PASSAGE:')) { const i = t.indexOf(' QUESTION: '); if (i > 0) return t.slice(i + 11).trim(); }
+  return t;
+}
+function fcRender(){
+  const v = $('view-flashcards');
+  const m = FC.set, total = FC.order.length;
+  if (!total) { v.innerHTML = `<p class="muted">No cards in this deck. <a href="#/subjects">Back</a></p>`; return; }
+  const q = m.questions[FC.order[FC.pos]];
+  const done = FC.know.size + FC.learning.size;
+  v.innerHTML = `
+    <p class="muted"><a href="#/module/${m.id}">← ${esc(m.module)}</a></p>
+    <h2 class="section-title" style="margin-top:8px">🃏 Flashcards — ${esc(m.module)}</h2>
+    <div class="plan-progress">
+      <div class="plan-progress-head"><span>Card ${FC.pos + 1} of ${total}</span><span>✅ ${FC.know.size} known · 📖 ${FC.learning.size} learning</span></div>
+      <div class="plan-bar"><span style="width:${Math.round((done / total) * 100)}%"></span></div>
+    </div>
+    <div class="fc-card" onclick="fcFlip()">
+      ${FC.flipped
+        ? `<div class="fc-label">ANSWER</div><p class="fc-answer">${esc(q.options[q.answer])}</p><p class="fc-explain">${esc(q.explain || '')}</p>`
+        : `<div class="fc-label">QUESTION</div><p class="fc-q">${esc(fcFront(q))}</p><p class="muted">Tap the card to flip it</p>`}
+    </div>
+    <div class="ctarow" style="justify-content:flex-start">
+      <button class="btn ghost" onclick="fcMark('learning')">📖 Still learning</button>
+      <button class="btn" onclick="fcMark('know')">✅ Know it</button>
+      <button class="btn ghost" onclick="fcShuffle()">🔀 Shuffle</button>
+      <button class="btn ghost" onclick="fcRestart(false)">↺ Restart deck</button>
+      ${FC.learning.size ? `<button class="btn ghost" onclick="fcRestart(true)">🎯 Review learning (${FC.learning.size})</button>` : ''}
+    </div>
+    ${done >= total && total > 0 ? `<div class="toast show ok" style="margin-top:14px">🎉 Deck complete — ${FC.know.size} known, ${FC.learning.size} still learning.${FC.learning.size ? ' Hit “Review learning” to drill just the hard ones.' : ' Clean sweep!'}</div>` : ''}`;
+}
+function fcFlip(){ FC.flipped = !FC.flipped; fcRender(); }
+function fcMark(kind){
+  const qi = FC.order[FC.pos];
+  if (kind === 'know') { FC.know.add(qi); FC.learning.delete(qi); } else { FC.learning.add(qi); FC.know.delete(qi); }
+  fcSave();
+  FC.flipped = false;
+  if (FC.pos < FC.order.length - 1) FC.pos++;
+  fcRender();
+}
+function fcShuffle(){
+  for (let i = FC.order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [FC.order[i], FC.order[j]] = [FC.order[j], FC.order[i]]; }
+  FC.pos = 0; FC.flipped = false; fcRender();
+}
+function fcRestart(onlyLearning){
+  if (onlyLearning) { FC.order = [...FC.learning]; FC.learning = new Set(); }
+  else { FC.order = FC.set.questions.map((_, i) => i); FC.know = new Set(); FC.learning = new Set(); }
+  FC.pos = 0; FC.flipped = false; fcSave(); fcRender();
+}
 
 // ---------- level leaderboard ----------
 async function renderRanks(){

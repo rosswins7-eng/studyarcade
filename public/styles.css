@@ -126,6 +126,52 @@ a { color: #8b7bff; }
 .tp-card .btn { margin: 0 8px 8px 0; }
 @media (max-width: 640px) { .tp-grid { grid-template-columns: 1fr; } .tp-card { padding: 18px; } }
 
+/* ---------- exam mode ---------- */
+.exam-top { position: sticky; top: 64px; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(22,27,58,.96); border: 1px solid #3a4488; border-radius: 14px; padding: 12px 16px; font-weight: 800; margin-bottom: 12px; flex-wrap: wrap; }
+.exam-timer { font-variant-numeric: tabular-nums; background: #0e1330; border: 1px solid #3a4488; border-radius: 10px; padding: 5px 12px; color: #ffd166; }
+.exam-timer.low { color: #fca5a5; border-color: #ef4444; animation: fa-pulse 1s ease-in-out infinite alternate; }
+.exam-nav { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.exam-dot { width: 34px; height: 30px; border-radius: 8px; background: #1a2044; border: 1px solid #3a4488; color: #a7b0d8; font-weight: 700; font-size: .78rem; cursor: pointer; }
+.exam-dot.done { background: #2c3468; color: #fff; }
+.exam-dot.marked { border-color: #ffd166; color: #ffd166; }
+.exam-dot.cur { outline: 2px solid #00d4ff; color: #fff; }
+.exam-passage { background: #0e1330; border: 1px solid #2c3468; border-left: 4px solid #7c5cff; border-radius: 10px; padding: 14px 16px; line-height: 1.65; font-size: .95rem; color: #dbe1ff; margin-bottom: 14px; max-height: 300px; overflow-y: auto; }
+.exam-opts { display: flex; flex-direction: column; gap: 8px; }
+.exam-opt { text-align: left; background: #12162f; border: 1px solid #3a4488; color: #eef1ff; border-radius: 12px; padding: 13px 15px; font-size: .95rem; cursor: pointer; line-height: 1.5; font-family: inherit; }
+.exam-opt:hover { border-color: #7c5cff; }
+.exam-opt.sel { background: #2a3160; border-color: #00d4ff; }
+.exam-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+.exam-actions .btn:last-child { margin-left: auto; }
+.exam-review { margin-bottom: 8px; padding: 14px 18px; }
+.exam-review summary { cursor: pointer; font-weight: 600; line-height: 1.5; }
+.exam-review-opt { padding: 5px 10px; border-radius: 8px; margin: 3px 0; }
+.exam-review-opt.right { background: #123524; color: #bbf7d0; }
+.exam-review-opt.mine-wrong { background: #3a1d24; color: #fecaca; }
+
+/* ---------- PAT trainer ---------- */
+.pat-figs { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.pat-fig { background: #12162f; border: 1px solid #2c3468; border-radius: 12px; padding: 10px; text-align: center; }
+.pat-fig figcaption { font-size: .78rem; color: #a7b0d8; font-weight: 800; margin-top: 4px; }
+.pat-svg { display: block; width: 120px; height: auto; max-width: 100%; }
+.pat-fig .pat-svg { width: auto; max-height: 190px; }
+.pat-opts { display: flex; flex-direction: column; gap: 8px; }
+.pat-opts-svg { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.pat-opt { text-align: left; background: #12162f; border: 1px solid #3a4488; color: #eef1ff; border-radius: 12px; padding: 12px 14px; font-size: .98rem; cursor: pointer; font-family: inherit; }
+.pat-opt:hover:not(:disabled) { border-color: #7c5cff; }
+.pat-opt.right { background: #123524; border-color: #22c55e; }
+.pat-opt.wrong { background: #3a1d24; border-color: #ef4444; }
+.pat-opt-svg { text-align: center; position: relative; padding: 12px 8px 20px; }
+.pat-opt-svg .pat-svg { margin: 0 auto; width: 110px; }
+.pat-opt-letter { position: absolute; left: 10px; bottom: 6px; font-weight: 800; color: #ffd166; }
+
+/* ---------- flashcards ---------- */
+.fc-card { background: linear-gradient(160deg, #1d2450, #161b3a); border: 1px solid #3a4488; border-radius: 20px; padding: 34px 26px; min-height: 220px; cursor: pointer; margin-bottom: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.fc-card:hover { border-color: #7c5cff; }
+.fc-label { font-size: .7rem; font-weight: 800; letter-spacing: .14em; color: #ffd166; margin-bottom: 14px; }
+.fc-q { font-size: 1.12rem; font-weight: 700; line-height: 1.6; }
+.fc-answer { font-size: 1.25rem; font-weight: 800; line-height: 1.5; color: #bbf7d0; }
+.fc-explain { color: #a7b0d8; line-height: 1.6; margin-top: 12px; max-width: 640px; }
+
 /* ---------- profile customization ---------- */
 @property --fa { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 .avatar-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; padding: 3px; background: transparent; vertical-align: middle; font-size: 20px; flex: none; }

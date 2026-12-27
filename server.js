@@ -711,6 +711,92 @@ app.post('/api/plans/:subject/steps', authed, ah(async (req, res) => {
   res.json(planShape(saved, userIsPro(u)));
 }));
 
+// ---------- practice exams (Exam Mode) ----------
+// Timed, Prometric-style practice tests assembled from the question library —
+// the feature every major DAT prep platform is built around (Booster/Bootcamp
+// charge $549+; here the first section test is free and the rest ride on Pro).
+// Section sizes + pacing mirror the real exam (ADA Candidate Guide): SNS
+// 100q/90min, PAT 90q/60min, RC 50q/60min, QR 40q/45min. Where our bank is
+// smaller than the real section (PAT 40q, RC 40q) the test uses the full bank
+// and the UI labels the counts honestly. Module -> section mapping comes from
+// the shared plans.js registry so it never drifts from the study plan.
+const EXAM_SPECS = {
+  'DAT Prep': {
+    freeSection: 'Biology',
+    tests: [
+      { name: 'Biology', from: ['Biology'], count: 40, secondsPerQ: 54 },
+      { name: 'General Chemistry', from: ['General Chemistry'], count: 30, secondsPerQ: 54 },
+      { name: 'Organic Chemistry', from: ['Organic Chemistry'], count: 30, secondsPerQ: 54 },
+      { name: 'Survey of the Natural Sciences', from: ['Biology', 'General Chemistry', 'Organic Chemistry'],
+        counts: { Biology: 40, 'General Chemistry': 30, 'Organic Chemistry': 30 }, secondsPerQ: 54 },
+      { name: 'Perceptual Ability', from: ['Perceptual Ability'], count: 90, secondsPerQ: 40 },
+      { name: 'Reading Comprehension', from: ['Reading Comprehension'], count: 50, secondsPerQ: 72 },
+      { name: 'Quantitative Reasoning', from: ['Quantitative Reasoning'], count: 40, secondsPerQ: 67.5 },
+    ],
+    fullOrder: ['Survey of the Natural Sciences', 'Perceptual Ability', 'Reading Comprehension', 'Quantitative Reasoning'],
+  },
+};
+
+// NOTE: /api/exam/results must be registered before /api/exam/:subject or
+// Express swallows it as subject="results".
+app.get('/api/exam/results', authed, ah(async (req, res) => {
+  const subject = String(req.query.subject || '');
+  if (!STUDY_PLANS[subject]) return res.status(400).json({ error: 'Unknown exam subject.' });
+  const rows = await db.getExamResults(req.session.userId, subject, 50);
+  res.json(rows.map((r) => {
+    let sections = [];
+    try { sections = JSON.parse(r.sections_json || '[]'); } catch (e) { sections = []; }
+    return { id: r.id, mode: r.mode, total: r.total, correct: r.correct, scaled: r.scaled, sections, created_at: r.created_at };
+  }));
+}));
+
+app.get('/api/exam/:subject', ah(async (req, res) => {
+  const subject = req.params.subject;
+  const def = STUDY_PLANS[subject], spec = EXAM_SPECS[subject];
+  if (!def || !spec) return res.status(404).json({ error: 'No practice exams for this subject yet.' });
+  const rows = await db.getSubjectModules(subject);
+  if (!rows.length) return res.status(404).json({ error: 'Subject not found.' });
+  const sectionOf = {};
+  for (const u of def.units) sectionOf[u.module] = u.section;
+  const pools = {};
+  for (const r of rows) {
+    const sec = sectionOf[r.module];
+    if (!sec) continue;
+    let qs = [];
+    try { qs = JSON.parse(r.questions_json); } catch (e) { qs = []; }
+    pools[sec] = pools[sec] || [];
+    for (const q of qs) pools[sec].push({ q: q.q, options: q.options, answer: q.answer, explain: q.explain || '', module: r.module });
+  }
+  const isPro = await viewerIsPro(req);
+  if (!isPro) {
+    // Free taste: the first section's pool only — enough for one full
+    // section test, mirroring the plan's "first modules free" philosophy.
+    for (const k of Object.keys(pools)) if (k !== spec.freeSection) delete pools[k];
+  }
+  res.json({ subject, isPro, freeSection: spec.freeSection, tests: spec.tests, fullOrder: spec.fullOrder, pools });
+}));
+
+app.post('/api/exam/results', authed, ah(async (req, res) => {
+  const { subject, mode, total, correct, scaled, sections } = req.body || {};
+  if (!STUDY_PLANS[subject] || !EXAM_SPECS[subject]) return res.status(400).json({ error: 'Unknown exam subject.' });
+  if (!['section', 'full'].includes(mode)) return res.status(400).json({ error: 'Unknown exam mode.' });
+  const t = Math.max(0, Math.min(400, total | 0)), c = Math.max(0, Math.min(t, correct | 0));
+  const sc = scaled == null ? null : Math.max(200, Math.min(600, scaled | 0));
+  const secs = (Array.isArray(sections) ? sections : []).slice(0, 8).map((s) => ({
+    section: String(s.section || '').slice(0, 60),
+    total: Math.max(0, Math.min(400, s.total | 0)),
+    correct: Math.max(0, Math.min(400, s.correct | 0)),
+    scaled: s.scaled == null ? null : Math.max(200, Math.min(600, s.scaled | 0)),
+  })).filter((s) => s.section && s.total > 0);
+  await db.addExamResult(req.session.userId, subject, mode, t, c, sc, secs);
+  // XP like a finished game run, scaled by questions answered correctly.
+  const before = await db.getUserById(req.session.userId);
+  const xpEarned = c * 2 + 25;
+  const xp = await db.addXp(req.session.userId, xpEarned);
+  const levelBefore = levelOf(before), level = levelOf({ ...before, xp });
+  res.json({ ok: true, xp_earned: xpEarned, xp, level, leveled_up: level > levelBefore });
+}));
+
 // ---------- games registry ----------
 app.get('/api/games', (req, res) => {
   res.json([

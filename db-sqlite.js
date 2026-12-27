@@ -67,6 +67,18 @@ CREATE TABLE IF NOT EXISTS plan_progress (
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (user_id, subject),
   FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS exam_results (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  subject TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  total INTEGER NOT NULL,
+  correct INTEGER NOT NULL,
+  scaled INTEGER,
+  sections_json TEXT NOT NULL DEFAULT '[]',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  FOREIGN KEY (user_id) REFERENCES users(id)
 );`;
 
 async function init() {
@@ -257,6 +269,14 @@ const q = {
       .run(userId, subject, JSON.stringify(doneKeys || []));
     return db.prepare('SELECT * FROM plan_progress WHERE user_id = ? AND subject = ?').get(userId, subject);
   },
+  // Practice-exam results (Exam Mode): one row per finished section test or
+  // full-length run; sections_json = [{section,total,correct,scaled}].
+  addExamResult: async (userId, subject, mode, total, correct, scaled, sections) => ({
+    id: db.prepare('INSERT INTO exam_results (user_id, subject, mode, total, correct, scaled, sections_json) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .run(userId, subject, mode, total | 0, correct | 0, scaled == null ? null : scaled | 0, JSON.stringify(sections || [])).lastInsertRowid }),
+  getExamResults: async (userId, subject, limit) =>
+    db.prepare('SELECT * FROM exam_results WHERE user_id = ? AND subject = ? ORDER BY id DESC LIMIT ?')
+      .all(userId, subject, Math.min(200, limit | 0 || 50)),
 };
 
 module.exports = { init, ...q };
